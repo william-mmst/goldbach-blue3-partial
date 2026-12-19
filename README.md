@@ -30,7 +30,7 @@ reduction machinery and two of the three arithmetic branches of the remaining ga
   `PellBlockCard` (`#sol in [X,2X) ≤ X/⌊√G⌋ + 1`, `G = D X²/(8N′²)`).
 * **Counting helpers**: `LogCount`, `SparseCount`, `BlockCount`, `GapSq`.
 
-Totals: **7064 lines, 200 theorems** (0 `sorry`).
+Totals: **7512 lines, 219 theorems** (0 `sorry`).
 
 ## What is NOT done
 
@@ -47,6 +47,7 @@ Totals: **7064 lines, 200 theorems** (0 `sorry`).
 | `BlockCount.lean` | 59 | 1 | 成比例间隔的块 ≤ 2k+1 |
 | `Blue3.lean` | 70 | 4 | 共享定义（wt、lin、good …） |
 | `Blue3Assembly.lean` | 461 | 25 | 装配链：碰撞对按 δ 分组化二元圆锥曲线 conicSum；#collisions ≤ conicSum；frozen_statement_of_conic_or_small（小 \|A\| 分支完整；余 conicSum 平均界） |
+| `Blue3Gap.lean` | 448 | 19 | 窗口版计数（δ₀由 D=lin x−lin y 确定）：#好对 ≤ (4H+1)(2M+1)²\|A\|K；退化纤维 conicPairs(0,0,0)=A×A；H ≤ M^{1/4} 已覆盖 |
 | `Blue3Step1.lean` | 37 | 2 | 初等引理 |
 | `Blue3Step2.lean` | 33 | 2 | 初等引理 |
 | `Blue3Step3.lean` | 287 | 19 | 重参数化 (y, δ)；Taylor 余项 ≤ 2 次；置换对称性 |

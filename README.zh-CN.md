@@ -1,0 +1,69 @@
+# goldbach-blue3-cuts（中文版）
+
+> English: [README.md](README.md)
+
+围绕 **Blue3** 问题的 Lean 4（Mathlib）机检形式化工作：
+
+> 对三次多项式 `P : Polynomial ℤ`，任意 `ε > 0`，所有 `M ≥ 2`、`A ⊆ [1, M]`、`H ≥ 1`：
+> 满足 `wt x = wt y`、逐坐标互异、两边各自单射、且 `lin y − lin x ∈ [H, 2H)` 的「好对」`(x, y) ∈ A³ × A³` 个数 `≤ C · M^{1/4+ε} · |A|³`。
+
+**状态：工作进行中 —— 这并不是 Blue3 命题的完整证明。**
+这里是全部通过内核检查（零 `sorry`、无额外公理）的一组引理，构成归约机器以及剩余缺口中三条算术分支里的两条。
+
+## 已机检的内容
+
+* **归约到单一估计** —— `Blue3Step5.frozen_statement_of_collision_bound`：冻结命题可由三变量碰撞界
+  `#{(x,y) ∈ A³×A³ : wt x = wt y} ≤ C·M^ε·|A|³` 推出。
+* 换元 `x = y + δ`、`P(y+δ) − P(y)` 关于 `y` 的 Taylor 结构（次数 ≤ 2）、`S₃×S₃⋊ℤ/2` 对称性（Step3）；窗口/纤维骨架（Step4）；Cauchy–Schwarz 能量路线（Step6）。
+* **圆锥曲线标准形** —— `ConicBound.conic_canonical`：`A X² + B X + C Y² + D Y + E = 0` ⟺ `4AC·u² + v² = N′`，其中 `u = 2AX+B`、`v = 4ACY+2AD`。
+* **平方判别式分支** `u² − k²v² = N`：`sq_sub_sq_card_le`（`#解 ≤ 2τ(|N|)`）与 `sq_sub_sq_card_le_pow`（`≤ C|N|^δ`）。
+* **高斯整数**：范数、单位 `±1, ±i`、关联类恰 4 个元素、一类至多 4 个解、`#解 ≤ 4 · #类数`。
+* **不定型（Pell）分支**：`PellGrowth`（`y(g^{n+1}) ≥ 2^n`、单轨道对数界）、`PellGap`（`2D y² y′² ≤ N′²(y′²−y²)²`）、`PellGapBlock`（同块 `D X² ≤ 8N′²(y′−y)²`）、`PellBlockCard`（`[X,2X)` 内 `#解 ≤ X/⌊√G⌋ + 1`，`G = D X²/(8N′²)`）、`PellLogBound`（`X/⌊√G⌋ ≤ 8N′`）。
+* **计数工具**：`LogCount`、`SparseCount`、`BlockCount`、`GapSq`。
+
+合计：**1797 行，76 条定理**（零 `sorry`）。
+
+## 尚未完成
+
+* `4AC < 0` 分支：最后组装——把 `pell_block_card` 按 `Nat.log2` 分块求和。
+* `4AC > 0` 分支：定型二元二次型（Mathlib 没有二元二次型理论）。
+* δ-分解的形式化（目前只在纸面）与 `|A|` 小时的插值。
+* `optional/` 里两个文件 import 了 Goldbach 平台的 cut 模块 `Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b`（未随本仓库分发）。
+
+## 文件
+
+| 文件 | 行数 | 定理数 | 内容 |
+|---|---|---|---|
+| `BlockCount.lean` | 59 | 1 | 成比例间隔的块 ≤ 2k+1 |
+| `Blue3.lean` | 70 | 4 | 共享定义（wt、lin、good …） |
+| `Blue3Step1.lean` | 37 | 2 | 初等引理 |
+| `Blue3Step2.lean` | 33 | 2 | 初等引理 |
+| `Blue3Step3.lean` | 287 | 19 | 重参数化 (y, δ)；Taylor 余项 ≤ 2 次；置换对称性 |
+| `Blue3Step4.lean` | 209 | 6 | 窗口/纤维骨架：#好对 ≤ |A|³·(4·min(H,3M)+1)·K |
+| `Blue3Step5.lean` | 108 | 4 | **核心归约**：冻结命题 ⟸ 三变量碰撞界（全量词结构） |
+| `Blue3Step6.lean` | 100 | 2 | Cauchy–Schwarz 能量：好对² ≤ |A|³·E |
+| `GapSq.lean` | 31 | 1 | 平方差距版：G ≤ (y′−y)² ⟹ #S ≤ X/⌊√G⌋+1 |
+| `GaussConic.lean` | 138 | 11 | ℤ[i]：范数、单位（±1,±i）、关联类恰 4 个；解 ⟹ z ∣ ↑N |
+| `GaussFiber.lean` | 83 | 2 | 一个关联类里至多 4 个解 ⟹ #解 ≤ 4·#类数 |
+| `LogCount.lean` | 61 | 2 | 比值 ≥2 的集合 ≤ log₂B+1 |
+| `PellBlockCard.lean` | 40 | 1 | 同块解数 ≤ X/⌊√G⌋+1（G = D X²/(8N′²)） |
+| `PellGap.lean` | 74 | 1 | 两个解的平方间距下界 2D y²y′² ≤ N′²(y′²−y²)² |
+| `PellGapBlock.lean` | 46 | 1 | 同块 [X,2X) 内：D X² ≤ 8 N′²(y′−y)² |
+| `PellGrowth.lean` | 81 | 7 | Pell 指数增长 y(g^{n+1}) ≥ 2^n；单轨道 O(log B) |
+| `PellLogBound.lean` | 45 | 1 | X / ⌊√G⌋ ≤ 8N′（与 X 无关的常数界） |
+| `SparseCount.lean` | 61 | 1 | 区间 [X,2X) 内稀疏集 ≤ X/g+1 |
+| `optional/Blue3Step7.lean` | 92 | 3 | （optional）d=2 完整类比（依赖平台 cut 模块） |
+| `optional/ConicBound.lean` | 142 | 5 | （optional）配方恒等式 + 平方判别式 D=k² 的除子界（末条用平台 cut 的 divisor_bound） |
+
+## 构建
+
+```bash
+lake exe cache get   # 拉取 Mathlib oleans（Lean v4.36.0，Mathlib rev fc4f59e5）
+lake build
+```
+
+`GbWork/` 自包含（只 `import Mathlib`）；`optional/` 需要平台的 cut 模块。
+
+## 许可
+
+MIT（见 `LICENSE`）。

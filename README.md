@@ -1,5 +1,7 @@
 # goldbach-blue3-cuts
 
+> 中文版（Chinese version）：[README.zh-CN.md](README.zh-CN.md)
+
 Machine-checked Lean 4 (Mathlib) work around the **Blue3** problem:
 
 > for a cubic `P : Polynomial ℤ`, `ε > 0`, all `M ≥ 2`, `A ⊆ [1, M]`, `H ≥ 1`:

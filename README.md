@@ -1,0 +1,76 @@
+# goldbach-blue3-cuts
+
+Machine-checked Lean 4 (Mathlib) work around the **Blue3** problem:
+
+> for a cubic `P : Polynomial ℤ`, `ε > 0`, all `M ≥ 2`, `A ⊆ [1, M]`, `H ≥ 1`:
+> the number of "good" pairs `(x, y) ∈ A³ × A³` with `wt x = wt y`, pairwise distinct
+> coordinates, injective sides and `lin y − lin x ∈ [H, 2H)` is `≤ C · M^{1/4+ε} · |A|³`.
+
+**Status: work in progress — this is NOT a complete proof of the Blue3 statement.**
+What is here is a set of fully checked (0 `sorry`, no extra axioms) lemmas forming the
+reduction machinery and two of the three arithmetic branches of the remaining gap.
+
+## What is machine-checked
+
+* **Reduction to a single estimate** — `Blue3Step5.frozen_statement_of_collision_bound`:
+  the frozen statement follows from the three-variable collision bound
+  `#{(x,y) ∈ A³×A³ : wt x = wt y} ≤ C·M^ε·|A|³`.
+* Reparametrisation `x = y + δ`, Taylor structure of `P(y+δ) − P(y)` (degree ≤ 2 in `y`),
+  `S₃×S₃⋊ℤ/2` symmetry (Step3); window/fibre skeleton (Step4); Cauchy–Schwarz energy route (Step6).
+* **Conic standard form** — `ConicBound.conic_canonical`:
+  `A X² + B X + C Y² + D Y + E = 0` ⟺ `4AC·u² + v² = N′` with `u = 2AX+B`, `v = 4ACY+2AD`.
+* **Square-discriminant branch** `u² − k²v² = N`:
+  `sq_sub_sq_card_le` (`#sols ≤ 2τ(|N|)`) and `sq_sub_sq_card_le_pow` (`≤ C|N|^δ`).
+* **Gaussian integers**: norm, units `±1, ±i`, associate classes have exactly 4 elements,
+  at most 4 solutions per class, `#sols ≤ 4 · #classes`.
+* **Indefinite (Pell) branch**: `PellGrowth` (`y(g^{n+1}) ≥ 2^n`, per-orbit log bound),
+  `PellGap` (`2D y² y′² ≤ N′²(y′²−y²)²`), `PellGapBlock` (`D X² ≤ 8N′²(y′−y)²` in one block),
+  `PellBlockCard` (`#sol in [X,2X) ≤ X/⌊√G⌋ + 1`, `G = D X²/(8N′²)`).
+* **Counting helpers**: `LogCount`, `SparseCount`, `BlockCount`, `GapSq`.
+
+Totals: **1752 lines, 75 theorems** (0 `sorry`).
+
+## What is NOT done
+
+* `4AC < 0` branch: the final assembly — summing `pell_block_card` over `Nat.log2` blocks.
+* `4AC > 0` branch: definite binary quadratic forms (Mathlib has no binary-quadratic-form theory).
+* Formalisation of the δ-decomposition (currently paper-level) and the `|A|`-small interpolation.
+* Two files in `optional/` import the Goldbach-platform cut module
+  `Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b` (not included here).
+
+## Files
+
+| file | lines | theorems | contents |
+|---|---|---|---|
+| `BlockCount.lean` | 59 | 1 | 成比例间隔的块 ≤ 2k+1 |
+| `Blue3.lean` | 70 | 4 | 共享定义（wt、lin、good …） |
+| `Blue3Step1.lean` | 37 | 2 | 初等引理 |
+| `Blue3Step2.lean` | 33 | 2 | 初等引理 |
+| `Blue3Step3.lean` | 287 | 19 | 重参数化 (y, δ)；Taylor 余项 ≤ 2 次；置换对称性 |
+| `Blue3Step4.lean` | 209 | 6 | 窗口/纤维骨架：#好对 ≤ \|A\|³·(4·min(H,3M)+1)·K |
+| `Blue3Step5.lean` | 108 | 4 | **核心归约**：冻结命题 ⟸ 三变量碰撞界（全量词结构） |
+| `Blue3Step6.lean` | 100 | 2 | Cauchy–Schwarz 能量：好对² ≤ \|A\|³·E |
+| `GapSq.lean` | 31 | 1 | 平方差距版：G ≤ (y′−y)² ⟹ #S ≤ X/⌊√G⌋+1 |
+| `GaussConic.lean` | 138 | 11 | ℤ[i]：范数、单位（±1,±i）、关联类恰 4 个；解 ⟹ z ∣ ↑N |
+| `GaussFiber.lean` | 83 | 2 | 一个关联类里至多 4 个解 ⟹ #解 ≤ 4·#类数 |
+| `LogCount.lean` | 61 | 2 | 比值 ≥2 的集合 ≤ log₂B+1 |
+| `PellBlockCard.lean` | 40 | 1 | 同块解数 ≤ X/⌊√G⌋+1（G = D X²/(8N′²)） |
+| `PellGap.lean` | 74 | 1 | 两个解的平方间距下界 2D y²y′² ≤ N′²(y′²−y²)² |
+| `PellGapBlock.lean` | 46 | 1 | 同块 [X,2X) 内：D X² ≤ 8 N′²(y′−y)² |
+| `PellGrowth.lean` | 81 | 7 | Pell 指数增长 y(g^{n+1}) ≥ 2^n；单轨道 O(log B) |
+| `SparseCount.lean` | 61 | 1 | 区间 [X,2X) 内稀疏集 ≤ X/g+1 |
+| `optional/Blue3Step7.lean` | 92 | 3 | （optional）d=2 完整类比（依赖平台 cut 模块） |
+| `optional/ConicBound.lean` | 142 | 5 | （optional）配方恒等式 + 平方判别式 D=k² 的除子界（末条用平台 cut 的 divisor_bound） |
+
+## Build
+
+```bash
+lake exe cache get   # fetch the Mathlib oleans (Lean v4.36.0, Mathlib rev fc4f59e5)
+lake build
+```
+
+`GbWork/` is self-contained (only `import Mathlib`); `optional/` needs the platform cut module.
+
+## License
+
+MIT (see `LICENSE`).

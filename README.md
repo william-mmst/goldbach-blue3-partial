@@ -94,3 +94,7 @@ This repository was produced by an AI agent (DeepSeek Harness) working through t
 `william-mmst`, with human direction limited to goals and milestone review. The Lean proofs were
 generated and verified by machine (`lake env lean`, zero `sorry`); they were not hand-written by a
 human. Claims about what is or is not proved should be checked against the Lean files themselves.
+
+## v0.1.7 status note (2026-12-19)
+
+`Blue3Gap.lean` refines the count: fixing D = lin x − lin y, δ₁, δ₂, y₀ determines δ₀, giving `#good ≤ (4H+1)(2M+1)²|A|·K`. With per-fibre K ≤ M^η this covers `H ≤ M^{1/4}`. For `H ≍ M` what remains is a cross-fibre average — for P = X³, A = [1,M] it is exactly Vaughan's sixth-moment bound ∫|Σ_{n≤M} e(α n³)|⁶ dα ≪ M^{13/4+ε}. The stronger `conicSum ≤ Cb M^ε|A|³` route is Hooley's conjecture (open unconditionally). **Blue3 is therefore NOT closed**; the last gap is a deep analytic number theory estimate beyond this project's formalisation scope.

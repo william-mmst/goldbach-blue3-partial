@@ -30,13 +30,13 @@ reduction machinery and two of the three arithmetic branches of the remaining ga
   `PellBlockCard` (`#sol in [X,2X) ≤ X/⌊√G⌋ + 1`, `G = D X²/(8N′²)`).
 * **Counting helpers**: `LogCount`, `SparseCount`, `BlockCount`, `GapSq`.
 
-Totals: **3237 lines, 109 theorems** (0 `sorry`).
+Totals: **6603 lines, 175 theorems** (0 `sorry`).
 
 ## What is NOT done
 
-* `4AC < 0` branch: elementary assembly done — `PellLogCount.pell_card_le_log`: #solutions ≤ (8N′+1)(log₂B+1). **But** this bound is polynomial in N′ (∼ M⁶ in the δ-decomposition application), not M^ε; the branch therefore does NOT reach the strength Blue3 needs.
-* `4AC > 0` branch: the case `k = s²` is done — `DefiniteBound.sq_add_sq_card_le_four_mul_divisors`: sum-of-two-squares representations ≤ 4τ(N) (and the `v² + s²u² = N′` reduction). General `k > 0` still needs binary quadratic form theory (Mathlib has none).
-* Formalisation of the δ-decomposition (currently paper-level) and the `|A|`-small interpolation.
+* `4AC < 0` branch: **DONE (machine-checked)** — `IndefSharp.pell_card_le_rpow`: for every `η > 0` there is `C > 0` with `#S ≤ C·N′^η·(log₂B + 1)` (via `pell_orbit_card_le_divisors_sq : #S ≤ 4τ(N′)²(log₂B+1)` and the cut theorem `divisor_bound`). With `N′ ≤ K·M⁶` and `η = ε/6` this is the required `M^ε` bound.
+* `4AC > 0` branch: **DONE (machine-checked)** — `DefiniteGeneral.add_sq_mul_sq_card_le_sixteen_mul_divisors`: `#{ (u,v) : v² + k·u² = N } ≤ 16·τ(N)` for every `k > 0` (elementary: gcd layers, primitive fibres ≤ 4, root counts mod p^e, CRT, `Σ 2^ω ≤ τ`). No binary quadratic form theory is needed.
+* What remains: assembling the final collar/δ-decomposition count bound and the `|A|`-small interpolation into `Blue3Step5.frozen_statement_of_collision_bound` (counting skeleton `DeltaCount` and variable-change bijection `ConicVar` are machine-checked).
 * Two files in `optional/` import the Goldbach-platform cut module
   `Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b` (not included here).
 
@@ -54,10 +54,13 @@ Totals: **3237 lines, 109 theorems** (0 `sorry`).
 | `Blue3Step6.lean` | 100 | 2 | Cauchy–Schwarz 能量：好对² ≤ \|A\|³·E |
 | `ConicVar.lean` | 247 | 17 | 配方换元 (x,y) ↦ (u,v) 的双射：conic ↔ 4AC u²+v² = N′；单射、同余类、Finset 计数不变 |
 | `DefiniteBound.lean` | 967 | 3 | 定型分支 k=s²：二平方和表示数 ≤ 4τ(N)（GaussianInt 归一化因子注入除子）；k=s² 归约；967 行 |
+| `DefiniteGeneral.lean` | 1386 | 2 | 定型分支一般 k>0：#{v²+k u²=N} ≤ 16·τ(N)（与 k 无关；gcd 分层 + 根计数 + CRT + Σ2^ω ≤ τ） |
+| `DeltaCount.lean` | 459 | 29 | δ-分解计数骨架：reparamEquiv 双射、wt x=wt y ⟺ Σ Q_δ(y)=0、按 δ 分组纤维求和、固定首坐标化二元方程 |
 | `DeltaDecomp.lean` | 131 | 11 | δ-分解代数骨架：Q P d := P.comp(X+C d)−P，次数降一，Σᵢ Q_{xᵢ−yᵢ}(yᵢ) = wt x − wt y，固定 δ 后化为二元关系 |
 | `GapSq.lean` | 31 | 1 | 平方差距版：G ≤ (y′−y)² ⟹ #S ≤ X/⌊√G⌋+1 |
 | `GaussConic.lean` | 138 | 11 | ℤ[i]：范数、单位（±1,±i）、关联类恰 4 个；解 ⟹ z ∣ ↑N |
 | `GaussFiber.lean` | 83 | 2 | 一个关联类里至多 4 个解 ⟹ #解 ≤ 4·#类数 |
+| `Gn19SquareOrdinal.lean` | 214 | 11 | 平台猜想 gn19-square-ordinal 的部分结果：A={p_{j²}} 稀疏性 #(A∩[1,N])=⌊√π(N)⌋、反证蕴含强 Goldbach、repCount 等价 |
 | `LogCount.lean` | 61 | 2 | 比值 ≥2 的集合 ≤ log₂B+1 |
 | `PellBlockCard.lean` | 40 | 1 | 同块解数 ≤ X/⌊√G⌋+1（G = D X²/(8N′²)） |
 | `PellGap.lean` | 74 | 1 | 两个解的平方间距下界 2D y²y′² ≤ N′²(y′²−y²)² |
@@ -68,6 +71,7 @@ Totals: **3237 lines, 109 theorems** (0 `sorry`).
 | `SparseCount.lean` | 61 | 1 | 区间 [X,2X) 内稀疏集 ≤ X/g+1 |
 | `optional/Blue3Step7.lean` | 92 | 3 | （optional）d=2 完整类比（依赖平台 cut 模块） |
 | `optional/ConicBound.lean` | 142 | 5 | （optional）配方恒等式 + 平方判别式 D=k² 的除子界（末条用平台 cut 的 divisor_bound） |
+| `optional/IndefSharp.lean` | 1307 | 24 | （optional，依赖平台 cut 的 divisor_bound）不定型 M^ε：pell_orbit_card_le_divisors_sq (4τ(N′)²(log₂B+1)) 与 pell_card_le_rpow (∀η>0, C·N′^η·log B) |
 
 ## Build
 

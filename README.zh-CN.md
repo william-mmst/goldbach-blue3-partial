@@ -21,13 +21,13 @@
 * **不定型（Pell）分支**：`PellGrowth`（`y(g^{n+1}) ≥ 2^n`、单轨道对数界）、`PellGap`（`2D y² y′² ≤ N′²(y′²−y²)²`）、`PellGapBlock`（同块 `D X² ≤ 8N′²(y′−y)²`）、`PellBlockCard`（`[X,2X)` 内 `#解 ≤ X/⌊√G⌋ + 1`，`G = D X²/(8N′²)`）、`PellLogBound`（`X/⌊√G⌋ ≤ 8N′`）。
 * **计数工具**：`LogCount`、`SparseCount`、`BlockCount`、`GapSq`。
 
-合计：**3237 行，109 条定理**（零 `sorry`）。
+合计：**6603 行，175 条定理**（零 `sorry`）。
 
 ## 尚未完成
 
-* `4AC < 0` 分支：初等组装已完成——`PellLogCount.pell_card_le_log`：解数 ≤ (8N′+1)(log₂B+1)。**但**这个界是 N′ 的多项式（在 δ-分解应用里 N′ ∼ M⁶），不是 M^ε；该分支仍达不到 Blue3 所需强度。
-* `4AC > 0` 分支：`k = s²` 的情形已完成——`DefiniteBound.sq_add_sq_card_le_four_mul_divisors`：二平方和表示数 ≤ 4τ(N)（及 `v² + s²u² = N′` 的归约）。一般 `k > 0` 仍需二元二次型理论（Mathlib 没有）。
-* δ-分解的形式化（目前只在纸面）与 `|A|` 小时的插值。
+* `4AC < 0` 分支：**已完成（机检）**——`IndefSharp.pell_card_le_rpow`：对任意 `η>0`，∃ `C>0`，`#S ≤ C·N′^η·(log₂B+1)`（由 `pell_orbit_card_le_divisors_sq : #S ≤ 4τ(N′)²(log₂B+1)` 与 cut 定理 `divisor_bound` 得到）。应用里 `N′ ≤ K·M⁶`，取 `η=ε/6` 即所需 `M^ε` 界。
+* `4AC > 0` 分支：**已完成（机检）**——`DefiniteGeneral.add_sq_mul_sq_card_le_sixteen_mul_divisors`：对所有 `k>0`，`#{ (u,v) : v² + k·u² = N } ≤ 16·τ(N)`（初等：gcd 分层、primitive 纤维 ≤4、模 p^e 根数、CRT、`Σ 2^ω ≤ τ`）。不需要二元二次型理论。
+* 仍待完成：把最终 collar/δ-分解的计数界与 `|A|` 小时的插值组装进 `Blue3Step5.frozen_statement_of_collision_bound`（计数骨架 `DeltaCount` 与换元双射 `ConicVar` 已机检）。
 * `optional/` 里两个文件 import 了 Goldbach 平台的 cut 模块 `Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b`（未随本仓库分发）。
 
 ## 文件
@@ -44,10 +44,13 @@
 | `Blue3Step6.lean` | 100 | 2 | Cauchy–Schwarz 能量：好对² ≤ |A|³·E |
 | `ConicVar.lean` | 247 | 17 | 配方换元 (x,y) ↦ (u,v) 的双射：conic ↔ 4AC u²+v² = N′；单射、同余类、Finset 计数不变 |
 | `DefiniteBound.lean` | 967 | 3 | 定型分支 k=s²：二平方和表示数 ≤ 4τ(N)（GaussianInt 归一化因子注入除子）；k=s² 归约；967 行 |
+| `DefiniteGeneral.lean` | 1386 | 2 | 定型分支一般 k>0：#{v²+k u²=N} ≤ 16·τ(N)（与 k 无关；gcd 分层 + 根计数 + CRT + Σ2^ω ≤ τ） |
+| `DeltaCount.lean` | 459 | 29 | δ-分解计数骨架：reparamEquiv 双射、wt x=wt y ⟺ Σ Q_δ(y)=0、按 δ 分组纤维求和、固定首坐标化二元方程 |
 | `DeltaDecomp.lean` | 131 | 11 | δ-分解代数骨架：Q P d := P.comp(X+C d)−P，次数降一，Σᵢ Q_{xᵢ−yᵢ}(yᵢ) = wt x − wt y，固定 δ 后化为二元关系 |
 | `GapSq.lean` | 31 | 1 | 平方差距版：G ≤ (y′−y)² ⟹ #S ≤ X/⌊√G⌋+1 |
 | `GaussConic.lean` | 138 | 11 | ℤ[i]：范数、单位（±1,±i）、关联类恰 4 个；解 ⟹ z ∣ ↑N |
 | `GaussFiber.lean` | 83 | 2 | 一个关联类里至多 4 个解 ⟹ #解 ≤ 4·#类数 |
+| `Gn19SquareOrdinal.lean` | 214 | 11 | 平台猜想 gn19-square-ordinal 的部分结果：A={p_{j²}} 稀疏性 #(A∩[1,N])=⌊√π(N)⌋、反证蕴含强 Goldbach、repCount 等价 |
 | `LogCount.lean` | 61 | 2 | 比值 ≥2 的集合 ≤ log₂B+1 |
 | `PellBlockCard.lean` | 40 | 1 | 同块解数 ≤ X/⌊√G⌋+1（G = D X²/(8N′²)） |
 | `PellGap.lean` | 74 | 1 | 两个解的平方间距下界 2D y²y′² ≤ N′²(y′²−y²)² |
@@ -58,6 +61,7 @@
 | `SparseCount.lean` | 61 | 1 | 区间 [X,2X) 内稀疏集 ≤ X/g+1 |
 | `optional/Blue3Step7.lean` | 92 | 3 | （optional）d=2 完整类比（依赖平台 cut 模块） |
 | `optional/ConicBound.lean` | 142 | 5 | （optional）配方恒等式 + 平方判别式 D=k² 的除子界（末条用平台 cut 的 divisor_bound） |
+| `optional/IndefSharp.lean` | 1307 | 24 | （optional，依赖平台 cut 的 divisor_bound）不定型 M^ε：pell_orbit_card_le_divisors_sq (4τ(N′)²(log₂B+1)) 与 pell_card_le_rpow (∀η>0, C·N′^η·log B) |
 
 ## 构建
 

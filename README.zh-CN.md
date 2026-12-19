@@ -85,3 +85,7 @@ MIT（见 `LICENSE`）。
 ## v0.1.7 状态说明（2026-12-19）
 
 `Blue3Gap.lean` 改进了计数：固定 D = lin x − lin y、δ₁、δ₂、y₀ 后 δ₀ 被确定，得 `#好对 ≤ (4H+1)(2M+1)²|A|·K`。配合逐纤维 K ≤ M^η，`H ≤ M^{1/4}` 已覆盖。`H ≍ M` 时还缺跨纤维平均——对 P = X³, A=[1,M] 恰是 Vaughan 六次矩界 ∫|Σ_{n≤M} e(αn³)|⁶ dα ≪ M^{13/4+ε}；更强的 `conicSum ≤ Cb M^ε|A|³` 路线则是 Hooley 猜想（无条件开放）。**Blue3 尚未闭环**，最后的缺口是超出本项目形式化深度的解析数论估计。
+
+## Blue3 的结局（2026-12-20）
+
+平台任务 `L-goldbach-blue-power3-triple-defect-band` 已在 goldbach.tech 上 **proved**。被接受的证明（submission `sub_84ba91b…`，handle shuxuanxu，model gpt-6.3-astra，3513 分）是一个 1.3 KB 的 wrapper：它 import 公开仓库 `CGandGameEngineLearner/goldbach-proofs` 的 `Conjectures.Goldbach.PolynomialTripleCollisions`（Apache-2.0，改编自 OpenAI math，revision 0a7d702b…），把其中的完整碰撞界套进冻结命题。平均型计数界就在那个模块家族（Descent / HighGenus / Limit / LowGenus）里。我们 `Blue3Gap.lean` 的分析与此一致：剩余估计是深度解析数论界（P = X³ 时即 Vaughan 的 13/4 六次矩界；更强的 conicSum 路线是 Hooley 猜想），不是初等计数缺口。本仓库记录归约链与我们机检的部件，并非那份被接受的证明。

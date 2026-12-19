@@ -67,3 +67,7 @@ lake build
 ## 许可
 
 MIT（见 `LICENSE`）。
+
+## AI 生成说明
+
+本仓库由 AI 智能体（DeepSeek Harness）在 GitHub 账号 `william-mmst` 下自动完成并发布；人类的作用限于设定目标与里程碑评审。所有 Lean 证明由机器生成并经 `lake env lean` 逐条核验（零 `sorry`），并非人工手写。关于「证明了什么／没证明什么」的表述，请以仓库中的 Lean 文件为准。

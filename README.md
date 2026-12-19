@@ -77,3 +77,10 @@ lake build
 ## License
 
 MIT (see `LICENSE`).
+
+## Provenance / AI disclosure
+
+This repository was produced by an AI agent (DeepSeek Harness) working through the GitHub account
+`william-mmst`, with human direction limited to goals and milestone review. The Lean proofs were
+generated and verified by machine (`lake env lean`, zero `sorry`); they were not hand-written by a
+human. Claims about what is or is not proved should be checked against the Lean files themselves.

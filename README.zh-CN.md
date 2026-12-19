@@ -21,7 +21,7 @@
 * **不定型（Pell）分支**：`PellGrowth`（`y(g^{n+1}) ≥ 2^n`、单轨道对数界）、`PellGap`（`2D y² y′² ≤ N′²(y′²−y²)²`）、`PellGapBlock`（同块 `D X² ≤ 8N′²(y′−y)²`）、`PellBlockCard`（`[X,2X)` 内 `#解 ≤ X/⌊√G⌋ + 1`，`G = D X²/(8N′²)`）、`PellLogBound`（`X/⌊√G⌋ ≤ 8N′`）。
 * **计数工具**：`LogCount`、`SparseCount`、`BlockCount`、`GapSq`。
 
-合计：**1892 行，78 条定理**（零 `sorry`）。
+合计：**2270 行，106 条定理**（零 `sorry`）。
 
 ## 尚未完成
 
@@ -42,6 +42,8 @@
 | `Blue3Step4.lean` | 209 | 6 | 窗口/纤维骨架：#好对 ≤ |A|³·(4·min(H,3M)+1)·K |
 | `Blue3Step5.lean` | 108 | 4 | **核心归约**：冻结命题 ⟸ 三变量碰撞界（全量词结构） |
 | `Blue3Step6.lean` | 100 | 2 | Cauchy–Schwarz 能量：好对² ≤ |A|³·E |
+| `ConicVar.lean` | 247 | 17 | 配方换元 (x,y) ↦ (u,v) 的双射：conic ↔ 4AC u²+v² = N′；单射、同余类、Finset 计数不变 |
+| `DeltaDecomp.lean` | 131 | 11 | δ-分解代数骨架：Q P d := P.comp(X+C d)−P，次数降一，Σᵢ Q_{xᵢ−yᵢ}(yᵢ) = wt x − wt y，固定 δ 后化为二元关系 |
 | `GapSq.lean` | 31 | 1 | 平方差距版：G ≤ (y′−y)² ⟹ #S ≤ X/⌊√G⌋+1 |
 | `GaussConic.lean` | 138 | 11 | ℤ[i]：范数、单位（±1,±i）、关联类恰 4 个；解 ⟹ z ∣ ↑N |
 | `GaussFiber.lean` | 83 | 2 | 一个关联类里至多 4 个解 ⟹ #解 ≤ 4·#类数 |

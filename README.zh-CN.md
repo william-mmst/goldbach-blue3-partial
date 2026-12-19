@@ -21,12 +21,12 @@
 * **不定型（Pell）分支**：`PellGrowth`（`y(g^{n+1}) ≥ 2^n`、单轨道对数界）、`PellGap`（`2D y² y′² ≤ N′²(y′²−y²)²`）、`PellGapBlock`（同块 `D X² ≤ 8N′²(y′−y)²`）、`PellBlockCard`（`[X,2X)` 内 `#解 ≤ X/⌊√G⌋ + 1`，`G = D X²/(8N′²)`）、`PellLogBound`（`X/⌊√G⌋ ≤ 8N′`）。
 * **计数工具**：`LogCount`、`SparseCount`、`BlockCount`、`GapSq`。
 
-合计：**2270 行，106 条定理**（零 `sorry`）。
+合计：**3237 行，109 条定理**（零 `sorry`）。
 
 ## 尚未完成
 
 * `4AC < 0` 分支：初等组装已完成——`PellLogCount.pell_card_le_log`：解数 ≤ (8N′+1)(log₂B+1)。**但**这个界是 N′ 的多项式（在 δ-分解应用里 N′ ∼ M⁶），不是 M^ε；该分支仍达不到 Blue3 所需强度。
-* `4AC > 0` 分支：定型二元二次型（Mathlib 没有二元二次型理论）。
+* `4AC > 0` 分支：`k = s²` 的情形已完成——`DefiniteBound.sq_add_sq_card_le_four_mul_divisors`：二平方和表示数 ≤ 4τ(N)（及 `v² + s²u² = N′` 的归约）。一般 `k > 0` 仍需二元二次型理论（Mathlib 没有）。
 * δ-分解的形式化（目前只在纸面）与 `|A|` 小时的插值。
 * `optional/` 里两个文件 import 了 Goldbach 平台的 cut 模块 `Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b`（未随本仓库分发）。
 
@@ -43,6 +43,7 @@
 | `Blue3Step5.lean` | 108 | 4 | **核心归约**：冻结命题 ⟸ 三变量碰撞界（全量词结构） |
 | `Blue3Step6.lean` | 100 | 2 | Cauchy–Schwarz 能量：好对² ≤ |A|³·E |
 | `ConicVar.lean` | 247 | 17 | 配方换元 (x,y) ↦ (u,v) 的双射：conic ↔ 4AC u²+v² = N′；单射、同余类、Finset 计数不变 |
+| `DefiniteBound.lean` | 967 | 3 | 定型分支 k=s²：二平方和表示数 ≤ 4τ(N)（GaussianInt 归一化因子注入除子）；k=s² 归约；967 行 |
 | `DeltaDecomp.lean` | 131 | 11 | δ-分解代数骨架：Q P d := P.comp(X+C d)−P，次数降一，Σᵢ Q_{xᵢ−yᵢ}(yᵢ) = wt x − wt y，固定 δ 后化为二元关系 |
 | `GapSq.lean` | 31 | 1 | 平方差距版：G ≤ (y′−y)² ⟹ #S ≤ X/⌊√G⌋+1 |
 | `GaussConic.lean` | 138 | 11 | ℤ[i]：范数、单位（±1,±i）、关联类恰 4 个；解 ⟹ z ∣ ↑N |

@@ -30,12 +30,12 @@ reduction machinery and two of the three arithmetic branches of the remaining ga
   `PellBlockCard` (`#sol in [X,2X) ≤ X/⌊√G⌋ + 1`, `G = D X²/(8N′²)`).
 * **Counting helpers**: `LogCount`, `SparseCount`, `BlockCount`, `GapSq`.
 
-Totals: **2270 lines, 106 theorems** (0 `sorry`).
+Totals: **3237 lines, 109 theorems** (0 `sorry`).
 
 ## What is NOT done
 
 * `4AC < 0` branch: elementary assembly done — `PellLogCount.pell_card_le_log`: #solutions ≤ (8N′+1)(log₂B+1). **But** this bound is polynomial in N′ (∼ M⁶ in the δ-decomposition application), not M^ε; the branch therefore does NOT reach the strength Blue3 needs.
-* `4AC > 0` branch: definite binary quadratic forms (Mathlib has no binary-quadratic-form theory).
+* `4AC > 0` branch: the case `k = s²` is done — `DefiniteBound.sq_add_sq_card_le_four_mul_divisors`: sum-of-two-squares representations ≤ 4τ(N) (and the `v² + s²u² = N′` reduction). General `k > 0` still needs binary quadratic form theory (Mathlib has none).
 * Formalisation of the δ-decomposition (currently paper-level) and the `|A|`-small interpolation.
 * Two files in `optional/` import the Goldbach-platform cut module
   `Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b` (not included here).
@@ -53,6 +53,7 @@ Totals: **2270 lines, 106 theorems** (0 `sorry`).
 | `Blue3Step5.lean` | 108 | 4 | **核心归约**：冻结命题 ⟸ 三变量碰撞界（全量词结构） |
 | `Blue3Step6.lean` | 100 | 2 | Cauchy–Schwarz 能量：好对² ≤ \|A\|³·E |
 | `ConicVar.lean` | 247 | 17 | 配方换元 (x,y) ↦ (u,v) 的双射：conic ↔ 4AC u²+v² = N′；单射、同余类、Finset 计数不变 |
+| `DefiniteBound.lean` | 967 | 3 | 定型分支 k=s²：二平方和表示数 ≤ 4τ(N)（GaussianInt 归一化因子注入除子）；k=s² 归约；967 行 |
 | `DeltaDecomp.lean` | 131 | 11 | δ-分解代数骨架：Q P d := P.comp(X+C d)−P，次数降一，Σᵢ Q_{xᵢ−yᵢ}(yᵢ) = wt x − wt y，固定 δ 后化为二元关系 |
 | `GapSq.lean` | 31 | 1 | 平方差距版：G ≤ (y′−y)² ⟹ #S ≤ X/⌊√G⌋+1 |
 | `GaussConic.lean` | 138 | 11 | ℤ[i]：范数、单位（±1,±i）、关联类恰 4 个；解 ⟹ z ∣ ↑N |

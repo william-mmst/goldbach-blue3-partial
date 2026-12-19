@@ -30,13 +30,13 @@ reduction machinery and two of the three arithmetic branches of the remaining ga
   `PellBlockCard` (`#sol in [X,2X) ≤ X/⌊√G⌋ + 1`, `G = D X²/(8N′²)`).
 * **Counting helpers**: `LogCount`, `SparseCount`, `BlockCount`, `GapSq`.
 
-Totals: **6603 lines, 175 theorems** (0 `sorry`).
+Totals: **7064 lines, 200 theorems** (0 `sorry`).
 
 ## What is NOT done
 
-* `4AC < 0` branch: **DONE (machine-checked)** — `IndefSharp.pell_card_le_rpow`: for every `η > 0` there is `C > 0` with `#S ≤ C·N′^η·(log₂B + 1)` (via `pell_orbit_card_le_divisors_sq : #S ≤ 4τ(N′)²(log₂B+1)` and the cut theorem `divisor_bound`). With `N′ ≤ K·M⁶` and `η = ε/6` this is the required `M^ε` bound.
-* `4AC > 0` branch: **DONE (machine-checked)** — `DefiniteGeneral.add_sq_mul_sq_card_le_sixteen_mul_divisors`: `#{ (u,v) : v² + k·u² = N } ≤ 16·τ(N)` for every `k > 0` (elementary: gcd layers, primitive fibres ≤ 4, root counts mod p^e, CRT, `Σ 2^ω ≤ τ`). No binary quadratic form theory is needed.
-* What remains: assembling the final collar/δ-decomposition count bound and the `|A|`-small interpolation into `Blue3Step5.frozen_statement_of_collision_bound` (counting skeleton `DeltaCount` and variable-change bijection `ConicVar` are machine-checked).
+* `4AC < 0` branch: elementary assembly done — `PellLogCount.pell_card_le_log`: #solutions ≤ (8N′+1)(log₂B+1). **But** this bound is polynomial in N′ (∼ M⁶ in the δ-decomposition application), not M^ε; the branch therefore does NOT reach the strength Blue3 needs.
+* `4AC > 0` branch: the case `k = s²` is done — `DefiniteBound.sq_add_sq_card_le_four_mul_divisors`: sum-of-two-squares representations ≤ 4τ(N) (and the `v² + s²u² = N′` reduction). General `k > 0` still needs binary quadratic form theory (Mathlib has none).
+* Formalisation of the δ-decomposition (currently paper-level) and the `|A|`-small interpolation.
 * Two files in `optional/` import the Goldbach-platform cut module
   `Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b` (not included here).
 
@@ -46,6 +46,7 @@ Totals: **6603 lines, 175 theorems** (0 `sorry`).
 |---|---|---|---|
 | `BlockCount.lean` | 59 | 1 | 成比例间隔的块 ≤ 2k+1 |
 | `Blue3.lean` | 70 | 4 | 共享定义（wt、lin、good …） |
+| `Blue3Assembly.lean` | 461 | 25 | 装配链：碰撞对按 δ 分组化二元圆锥曲线 conicSum；#collisions ≤ conicSum；frozen_statement_of_conic_or_small（小 \|A\| 分支完整；余 conicSum 平均界） |
 | `Blue3Step1.lean` | 37 | 2 | 初等引理 |
 | `Blue3Step2.lean` | 33 | 2 | 初等引理 |
 | `Blue3Step3.lean` | 287 | 19 | 重参数化 (y, δ)；Taylor 余项 ≤ 2 次；置换对称性 |

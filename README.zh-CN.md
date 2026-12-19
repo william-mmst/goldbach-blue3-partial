@@ -21,13 +21,13 @@
 * **不定型（Pell）分支**：`PellGrowth`（`y(g^{n+1}) ≥ 2^n`、单轨道对数界）、`PellGap`（`2D y² y′² ≤ N′²(y′²−y²)²`）、`PellGapBlock`（同块 `D X² ≤ 8N′²(y′−y)²`）、`PellBlockCard`（`[X,2X)` 内 `#解 ≤ X/⌊√G⌋ + 1`，`G = D X²/(8N′²)`）、`PellLogBound`（`X/⌊√G⌋ ≤ 8N′`）。
 * **计数工具**：`LogCount`、`SparseCount`、`BlockCount`、`GapSq`。
 
-合计：**6603 行，175 条定理**（零 `sorry`）。
+合计：**7064 行，200 条定理**（零 `sorry`）。
 
 ## 尚未完成
 
-* `4AC < 0` 分支：**已完成（机检）**——`IndefSharp.pell_card_le_rpow`：对任意 `η>0`，∃ `C>0`，`#S ≤ C·N′^η·(log₂B+1)`（由 `pell_orbit_card_le_divisors_sq : #S ≤ 4τ(N′)²(log₂B+1)` 与 cut 定理 `divisor_bound` 得到）。应用里 `N′ ≤ K·M⁶`，取 `η=ε/6` 即所需 `M^ε` 界。
-* `4AC > 0` 分支：**已完成（机检）**——`DefiniteGeneral.add_sq_mul_sq_card_le_sixteen_mul_divisors`：对所有 `k>0`，`#{ (u,v) : v² + k·u² = N } ≤ 16·τ(N)`（初等：gcd 分层、primitive 纤维 ≤4、模 p^e 根数、CRT、`Σ 2^ω ≤ τ`）。不需要二元二次型理论。
-* 仍待完成：把最终 collar/δ-分解的计数界与 `|A|` 小时的插值组装进 `Blue3Step5.frozen_statement_of_collision_bound`（计数骨架 `DeltaCount` 与换元双射 `ConicVar` 已机检）。
+* `4AC < 0` 分支：初等组装已完成——`PellLogCount.pell_card_le_log`：解数 ≤ (8N′+1)(log₂B+1)。**但**这个界是 N′ 的多项式（在 δ-分解应用里 N′ ∼ M⁶），不是 M^ε；该分支仍达不到 Blue3 所需强度。
+* `4AC > 0` 分支：`k = s²` 的情形已完成——`DefiniteBound.sq_add_sq_card_le_four_mul_divisors`：二平方和表示数 ≤ 4τ(N)（及 `v² + s²u² = N′` 的归约）。一般 `k > 0` 仍需二元二次型理论（Mathlib 没有）。
+* δ-分解的形式化（目前只在纸面）与 `|A|` 小时的插值。
 * `optional/` 里两个文件 import 了 Goldbach 平台的 cut 模块 `Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b`（未随本仓库分发）。
 
 ## 文件
@@ -36,6 +36,7 @@
 |---|---|---|---|
 | `BlockCount.lean` | 59 | 1 | 成比例间隔的块 ≤ 2k+1 |
 | `Blue3.lean` | 70 | 4 | 共享定义（wt、lin、good …） |
+| `Blue3Assembly.lean` | 461 | 25 | 装配链：碰撞对按 δ 分组化二元圆锥曲线 conicSum；#collisions ≤ conicSum；frozen_statement_of_conic_or_small（小 |A| 分支完整；余 conicSum 平均界） |
 | `Blue3Step1.lean` | 37 | 2 | 初等引理 |
 | `Blue3Step2.lean` | 33 | 2 | 初等引理 |
 | `Blue3Step3.lean` | 287 | 19 | 重参数化 (y, δ)；Taylor 余项 ≤ 2 次；置换对称性 |

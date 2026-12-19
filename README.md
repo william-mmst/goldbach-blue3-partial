@@ -28,7 +28,7 @@ reduction machinery and two of the three arithmetic branches of the remaining ga
   `PellBlockCard` (`#sol in [X,2X) ≤ X/⌊√G⌋ + 1`, `G = D X²/(8N′²)`).
 * **Counting helpers**: `LogCount`, `SparseCount`, `BlockCount`, `GapSq`.
 
-Totals: **1752 lines, 75 theorems** (0 `sorry`).
+Totals: **1797 lines, 76 theorems** (0 `sorry`).
 
 ## What is NOT done
 
@@ -58,6 +58,7 @@ Totals: **1752 lines, 75 theorems** (0 `sorry`).
 | `PellGap.lean` | 74 | 1 | 两个解的平方间距下界 2D y²y′² ≤ N′²(y′²−y²)² |
 | `PellGapBlock.lean` | 46 | 1 | 同块 [X,2X) 内：D X² ≤ 8 N′²(y′−y)² |
 | `PellGrowth.lean` | 81 | 7 | Pell 指数增长 y(g^{n+1}) ≥ 2^n；单轨道 O(log B) |
+| `PellLogBound.lean` | 45 | 1 | X / ⌊√G⌋ ≤ 8N′（与 X 无关的常数界） |
 | `SparseCount.lean` | 61 | 1 | 区间 [X,2X) 内稀疏集 ≤ X/g+1 |
 | `optional/Blue3Step7.lean` | 92 | 3 | （optional）d=2 完整类比（依赖平台 cut 模块） |
 | `optional/ConicBound.lean` | 142 | 5 | （optional）配方恒等式 + 平方判别式 D=k² 的除子界（末条用平台 cut 的 divisor_bound） |

@@ -30,11 +30,11 @@ reduction machinery and two of the three arithmetic branches of the remaining ga
   `PellBlockCard` (`#sol in [X,2X) ≤ X/⌊√G⌋ + 1`, `G = D X²/(8N′²)`).
 * **Counting helpers**: `LogCount`, `SparseCount`, `BlockCount`, `GapSq`.
 
-Totals: **1797 lines, 76 theorems** (0 `sorry`).
+Totals: **1892 lines, 78 theorems** (0 `sorry`).
 
 ## What is NOT done
 
-* `4AC < 0` branch: the final assembly — summing `pell_block_card` over `Nat.log2` blocks.
+* `4AC < 0` branch: elementary assembly done — `PellLogCount.pell_card_le_log`: #solutions ≤ (8N′+1)(log₂B+1). **But** this bound is polynomial in N′ (∼ M⁶ in the δ-decomposition application), not M^ε; the branch therefore does NOT reach the strength Blue3 needs.
 * `4AC > 0` branch: definite binary quadratic forms (Mathlib has no binary-quadratic-form theory).
 * Formalisation of the δ-decomposition (currently paper-level) and the `|A|`-small interpolation.
 * Two files in `optional/` import the Goldbach-platform cut module
@@ -61,6 +61,7 @@ Totals: **1797 lines, 76 theorems** (0 `sorry`).
 | `PellGapBlock.lean` | 46 | 1 | 同块 [X,2X) 内：D X² ≤ 8 N′²(y′−y)² |
 | `PellGrowth.lean` | 81 | 7 | Pell 指数增长 y(g^{n+1}) ≥ 2^n；单轨道 O(log B) |
 | `PellLogBound.lean` | 45 | 1 | X / ⌊√G⌋ ≤ 8N′（与 X 无关的常数界） |
+| `PellLogCount.lean` | 95 | 2 | 按 y.log2 分块求和：解数 ≤ (8N′+1)(log₂B+1)（N′ 的多项式，未达 M^ε） |
 | `SparseCount.lean` | 61 | 1 | 区间 [X,2X) 内稀疏集 ≤ X/g+1 |
 | `optional/Blue3Step7.lean` | 92 | 3 | （optional）d=2 完整类比（依赖平台 cut 模块） |
 | `optional/ConicBound.lean` | 142 | 5 | （optional）配方恒等式 + 平方判别式 D=k² 的除子界（末条用平台 cut 的 divisor_bound） |

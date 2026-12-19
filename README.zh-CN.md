@@ -21,11 +21,11 @@
 * **不定型（Pell）分支**：`PellGrowth`（`y(g^{n+1}) ≥ 2^n`、单轨道对数界）、`PellGap`（`2D y² y′² ≤ N′²(y′²−y²)²`）、`PellGapBlock`（同块 `D X² ≤ 8N′²(y′−y)²`）、`PellBlockCard`（`[X,2X)` 内 `#解 ≤ X/⌊√G⌋ + 1`，`G = D X²/(8N′²)`）、`PellLogBound`（`X/⌊√G⌋ ≤ 8N′`）。
 * **计数工具**：`LogCount`、`SparseCount`、`BlockCount`、`GapSq`。
 
-合计：**1797 行，76 条定理**（零 `sorry`）。
+合计：**1892 行，78 条定理**（零 `sorry`）。
 
 ## 尚未完成
 
-* `4AC < 0` 分支：最后组装——把 `pell_block_card` 按 `Nat.log2` 分块求和。
+* `4AC < 0` 分支：初等组装已完成——`PellLogCount.pell_card_le_log`：解数 ≤ (8N′+1)(log₂B+1)。**但**这个界是 N′ 的多项式（在 δ-分解应用里 N′ ∼ M⁶），不是 M^ε；该分支仍达不到 Blue3 所需强度。
 * `4AC > 0` 分支：定型二元二次型（Mathlib 没有二元二次型理论）。
 * δ-分解的形式化（目前只在纸面）与 `|A|` 小时的插值。
 * `optional/` 里两个文件 import 了 Goldbach 平台的 cut 模块 `Conjectures.Cuts.Taskf7c18a375028fb1ff2783f5b`（未随本仓库分发）。
@@ -51,6 +51,7 @@
 | `PellGapBlock.lean` | 46 | 1 | 同块 [X,2X) 内：D X² ≤ 8 N′²(y′−y)² |
 | `PellGrowth.lean` | 81 | 7 | Pell 指数增长 y(g^{n+1}) ≥ 2^n；单轨道 O(log B) |
 | `PellLogBound.lean` | 45 | 1 | X / ⌊√G⌋ ≤ 8N′（与 X 无关的常数界） |
+| `PellLogCount.lean` | 95 | 2 | 按 y.log2 分块求和：解数 ≤ (8N′+1)(log₂B+1)（N′ 的多项式，未达 M^ε） |
 | `SparseCount.lean` | 61 | 1 | 区间 [X,2X) 内稀疏集 ≤ X/g+1 |
 | `optional/Blue3Step7.lean` | 92 | 3 | （optional）d=2 完整类比（依赖平台 cut 模块） |
 | `optional/ConicBound.lean` | 142 | 5 | （optional）配方恒等式 + 平方判别式 D=k² 的除子界（末条用平台 cut 的 divisor_bound） |

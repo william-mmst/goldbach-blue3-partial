@@ -106,3 +106,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.11 增补（2026-12-21）
 - `GbWork/IrvingLeatherCount.lean`（1729 行，EXIT=0，零 sorry）：`card_validT_eq_A` —— 计数恒等式 `Fintype.card ValidT = A k`，补全 Irving–Leather 下界的机检输入。
+
+
+## v0.1.12 增补（2026-12-21）
+- `GbWork/IrvingLeatherFinal.lean`（2148 行，EXIT=0，零 sorry）：自包含合并，证明**无条件下界** `GbWork.IrvingLeather.lower_bound (k : ℕ) : A k ≤ M (2^k)`。

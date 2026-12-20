@@ -119,3 +119,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.11 additions (2026-12-21)
 - `GbWork/IrvingLeatherCount.lean` (1729 lines, EXIT=0, zero sorry): `GbWork.IrvingLeatherCount.card_validT_eq_A` — `Fintype.card {T : Fin (2^k) → Fin (2^k) // Valid k T} = A k`, the counting identity completing the machine-checked lower-bound input for the Irving–Leather conjecture (`A k ≤ M (2^k)`).
+
+
+## v0.1.12 additions (2026-12-21)
+- `GbWork/IrvingLeatherFinal.lean` (2148 lines, EXIT=0, zero sorry, axioms propext/Classical.choice/Quot.sound): self-contained merge proving the UNCONDITIONAL lower bound `GbWork.IrvingLeather.lower_bound (k : ℕ) : A k ≤ M (2^k)` (via `card_validT_eq_A` + `lower_bound_of_card`); also `irving_leather_lower_bound`, bridge lemmas `A_eq_countA`, `valid_iff_countValid`, `card_validT_eq_A_bridge`.

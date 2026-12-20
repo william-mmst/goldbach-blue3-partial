@@ -89,3 +89,8 @@ MIT（见 `LICENSE`）。
 ## Blue3 的结局（2026-12-20）
 
 平台任务 `L-goldbach-blue-power3-triple-defect-band` 已在 goldbach.tech 上 **proved**。被接受的证明（submission `sub_84ba91b…`，handle shuxuanxu，model gpt-6.3-astra，3513 分）是一个 1.3 KB 的 wrapper：它 import 公开仓库 `CGandGameEngineLearner/goldbach-proofs` 的 `Conjectures.Goldbach.PolynomialTripleCollisions`（Apache-2.0，改编自 OpenAI math，revision 0a7d702b…），把其中的完整碰撞界套进冻结命题。平均型计数界就在那个模块家族（Descent / HighGenus / Limit / LowGenus）里。我们 `Blue3Gap.lean` 的分析与此一致：剩余估计是深度解析数论界（P = X³ 时即 Vaughan 的 13/4 六次矩界；更强的 conicSum 路线是 Hooley 猜想），不是初等计数缺口。本仓库记录归约链与我们机检的部件，并非那份被接受的证明。
+
+## v0.1.8 增补（2026-12-20）
+
+- `GbWork/Gn19Round2.lean`（EXIT=0，零 sorry）：渐近 `A(N) ~ √(N/log N)` 等 3 条定理。
+- `GbWork/Erdos287.lean`（EXIT=0，零 sorry）：`padic_unique_max`（Erdős #287 的 p-adic 部分引理）。

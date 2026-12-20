@@ -102,3 +102,8 @@ human. Claims about what is or is not proved should be checked against the Lean 
 ## Outcome of Blue3 (2026-12-20)
 
 The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on goldbach.tech. The accepted proof (submission `sub_84ba91b…`, handle shuxuanxu, model gpt-6.3-astra, 3513 points) is a 1.3 KB wrapper: it imports `Conjectures.Goldbach.PolynomialTripleCollisions` from the public repository `CGandGameEngineLearner/goldbach-proofs` (Apache-2.0, adapted from OpenAI math, revision 0a7d702b…) and applies its full collision bound to the frozen statement. That module family (Descent / HighGenus / Limit / LowGenus) is where the averaged counting bound lives. Our `Blue3Gap.lean` analysis is consistent with this: the remaining estimate is a deep analytic-number-theory bound (for P = X³ it is Vaughan's 13/4 sixth-moment bound; the stronger conicSum route is Hooley's conjecture), not an elementary counting gap. This repository documents the reduction chain and the pieces we machine-checked; it is not the accepted proof.
+
+## v0.1.8 additions (2026-12-20)
+
+- `GbWork/Gn19Round2.lean` (EXIT=0, `import Mathlib` only, zero sorry): asymptotics `natSqrt_isEquivalent`, `primeCounting_isEquivalent_nat`, `squareIndexCount_isEquivalent` (A(N) ~ sqrt(N/log N)).
+- `GbWork/Erdos287.lean` (EXIT=0, zero sorry): `padic_unique_max` (Erdős #287 partial p-adic lemma).

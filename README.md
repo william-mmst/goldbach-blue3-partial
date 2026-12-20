@@ -107,3 +107,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 - `GbWork/Gn19Round2.lean` (EXIT=0, `import Mathlib` only, zero sorry): asymptotics `natSqrt_isEquivalent`, `primeCounting_isEquivalent_nat`, `squareIndexCount_isEquivalent` (A(N) ~ sqrt(N/log N)).
 - `GbWork/Erdos287.lean` (EXIT=0, zero sorry): `padic_unique_max` (Erdős #287 partial p-adic lemma).
+
+
+## v0.1.9 additions (2026-12-20)
+- `GbWork/YoungColor.lean` (EXIT=0, zero sorry): `YoungColor.corner_bound` (Chow–Tiefenbruck Lemma 1 corner bound for Young diagram independent sets).

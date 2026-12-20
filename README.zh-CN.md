@@ -94,3 +94,7 @@ MIT（见 `LICENSE`）。
 
 - `GbWork/Gn19Round2.lean`（EXIT=0，零 sorry）：渐近 `A(N) ~ √(N/log N)` 等 3 条定理。
 - `GbWork/Erdos287.lean`（EXIT=0，零 sorry）：`padic_unique_max`（Erdős #287 的 p-adic 部分引理）。
+
+
+## v0.1.9 增补（2026-12-20）
+- `GbWork/YoungColor.lean`（EXIT=0，零 sorry）：`YoungColor.corner_bound`（Young 图独立集的 Chow–Tiefenbruck 角界）。

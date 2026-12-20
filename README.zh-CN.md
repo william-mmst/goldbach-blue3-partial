@@ -98,3 +98,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.9 增补（2026-12-20）
 - `GbWork/YoungColor.lean`（EXIT=0，零 sorry）：`YoungColor.corner_bound`（Young 图独立集的 Chow–Tiefenbruck 角界）。
+
+
+## v0.1.10 增补（2026-12-20）
+- `GbWork/IrvingLeather.lean`（EXIT=0，零 sorry，361 行）：`finalPerm_isStable`、`validFinalPerm_injective`、`lower_bound_of_card`——对开放题 L-paper-problems-irving-leather-exact 的部分形式化。

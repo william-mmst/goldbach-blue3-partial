@@ -111,3 +111,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.9 additions (2026-12-20)
 - `GbWork/YoungColor.lean` (EXIT=0, zero sorry): `YoungColor.corner_bound` (Chow–Tiefenbruck Lemma 1 corner bound for Young diagram independent sets).
+
+
+## v0.1.10 additions (2026-12-20)
+- `GbWork/IrvingLeather.lean` (EXIT=0, zero sorry, 361 lines): `finalPerm_isStable` (every valid height vector T gives a stable permutation of the XOR profile), `validFinalPerm_injective`, `lower_bound_of_card` (card ValidT = A k implies A k <= M(2^k)). Part of an attack on open task L-paper-problems-irving-leather-exact.

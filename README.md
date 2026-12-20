@@ -1,4 +1,4 @@
-# goldbach-blue3-cuts
+# goldbach-blue3-partial
 
 > 中文版（Chinese version）：[README.zh-CN.md](README.zh-CN.md)
 

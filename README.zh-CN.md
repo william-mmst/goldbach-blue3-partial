@@ -1,4 +1,4 @@
-# goldbach-blue3-cuts（中文版）
+# goldbach-blue3-partial（中文版）
 
 > English: [README.md](README.md)
 

@@ -126,3 +126,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.16 增补（2026-12-21）
 - `GbWork/TwinOddmark.lean`（421 行，EXIT=0，零 sorry）：twin-primes oddmark 判别式范围题的部分结果——补集段初等证明 + 归约到单纤维 Weil 型界。
+
+
+## v0.1.17 增补（2026-12-21）
+- `GbWork/TriangleJ10.lean`、`GbWork/TriangleJ11.lean`（EXIT=0，零 sorry）：triangle-log-saving j07–j11 的有限线性代数引理（hit/singular 秩恒等式、核维 1、纤维大小 2 等）。

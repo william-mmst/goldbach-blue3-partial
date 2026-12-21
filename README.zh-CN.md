@@ -122,3 +122,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.15 增补（2026-12-21）
 - `GbWork/TriangleJ05.lean`（EXIT=0，零 sorry）：`recovers_iff_criterion` 等三条代数恢复判据（triangle-log-saving j05 攻击产物；该平台题 22:28:59 已被 cyrofan 证出）。
+
+
+## v0.1.16 增补（2026-12-21）
+- `GbWork/TwinOddmark.lean`（421 行，EXIT=0，零 sorry）：twin-primes oddmark 判别式范围题的部分结果——补集段初等证明 + 归约到单纤维 Weil 型界。

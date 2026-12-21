@@ -135,3 +135,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.15 additions (2026-12-21)
 - `GbWork/TriangleJ05.lean` (EXIT=0, zero sorry): `TriangleJ05.recovers_iff_criterion`, `robust_iff_erasure_criterion`, `recovers_id_iff_criterion` — algebraic recovery criterion from the triangle-log-saving j05 attack (the platform task itself was proved by cyrofan at 22:28:59).
+
+
+## v0.1.16 additions (2026-12-21)
+- `GbWork/TwinOddmark.lean` (421 lines, EXIT=0, zero sorry): oddmark discriminant-range reduction — `oddmark_discriminant_trivial_range` (complement range A ≥ q^((N−m)/2)), `bulk_eq_sum_fibers`, `oddmark_discriminant_of_fiber_bound_A`, `oddmark_discriminant_full_of_nontrivial` (reduce the task to a single-fiber Weil-type bound).

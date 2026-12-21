@@ -142,3 +142,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.20 增补（2026-12-22）
 - `GbWork/TriSmall*.lean`（EXIT=0，零 sorry）：triangle-log-saving 小批量攻击的有限和/能量归约引理、jt06/07 边唯一性、Euler 常数正极限存在性。
+
+
+## v0.1.21 增补（2026-12-22）
+- `GbWork/Jx06.lean`、`Jx08.lean`（EXIT=0，零 sorry）：triangle-log-saving je/jx 任务的归约引理。

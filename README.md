@@ -155,3 +155,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.20 additions (2026-12-22)
 - `GbWork/TriSmallLayers.lean`, `TriSmallEdges.lean`, `TriSmallProduct.lean` (EXIT=0, zero sorry): finite-sum/energy reduction lemmas, edge uniqueness for jt06/07, and existence of a positive limit for the Euler product C = prod (1-2^-j) — from the triangle-log-saving small-batch attack.
+
+
+## v0.1.21 additions (2026-12-22)
+- `GbWork/Jx06.lean`, `Jx08.lean` (EXIT=0, zero sorry): reduction lemmas for triangle-log-saving je/jx tasks — `recovers_of_subset`, `robust_erase_recover`, `sum_partition_sign`, `partition_relation`; `stable_of_lower`, `not_reg_no_stable` and the signed/sq/good/Reg/Lower definitions.

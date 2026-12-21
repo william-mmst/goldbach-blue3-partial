@@ -170,3 +170,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.27 增补（2026-12-22）
 - `GbWork/PaperScanBinaryMonic3.lean`（2029 行，EXIT=0，零 sorry）：`binaryMonic_deg_four`、`binaryMonic_deg_le_four`——unfair 0–1 多项式猜想的 deg=4 情形。
+
+
+## v0.1.28 增补（2026-12-22）
+- `GbWork/PaperScanBinaryMonic4.lean`（3068 行，EXIT=0，零 sorry）：`binaryMonic_deg_five_not_exceptional`——deg=5 情形归约到两个例外形状 X^5+tX^2+1 / X^5+tX^3+1。

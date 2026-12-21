@@ -183,3 +183,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.27 additions (2026-12-22)
 - `GbWork/PaperScanBinaryMonic3.lean` (2029 lines, EXIT=0, zero sorry): `PaperScan.binaryMonic_deg_four` and `binaryMonic_deg_le_four` — degree-4 case of the unfair 0–1 polynomial conjecture, with auxiliary lemmas `quartic_low_contra`, `binaryMonic_deg_four_normalized`, `quartic_binary_cofactor`.
+
+
+## v0.1.28 additions (2026-12-22)
+- `GbWork/PaperScanBinaryMonic4.lean` (3068 lines, EXIT=0, zero sorry): `PaperScan.binaryMonic_deg_five_not_exceptional` — degree-5 case of the unfair 0–1 polynomial conjecture reduced to two exceptional shapes X^5 + t X^2 + 1 and X^5 + t X^3 + 1 (0<t<1); auxiliary `quintic_low_shape`, `quintic_binary_cofactor`, `binaryMonic_deg_five_normalized_not_exceptional`.

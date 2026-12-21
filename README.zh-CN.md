@@ -178,3 +178,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.29 增补（2026-12-22）
 - `GbWork/PaperScanBinaryMonic5.lean`（962 行，EXIT=0，零 sorry）：排除 deg5 的两个例外形状（Bernstein 证书分段）。
+
+
+## v0.1.30 增补（2026-12-22）
+- `GbWork/PaperScanBinaryMonic6.lean`（4046 行，EXIT=0，零 sorry）：无条件 deg≤5 情形（binaryMonic_deg_five、binaryMonic_deg_le_five）。

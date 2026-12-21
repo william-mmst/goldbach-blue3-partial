@@ -199,3 +199,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.31 additions (2026-12-22)
 - `GbWork/PaperScanBinaryMonic7.lean` (694 lines, EXIT=0, zero sorry): structural partial results for degree 6 of the unfair 0–1 polynomial conjecture — `binaryMonic_deg_six_of_binary`, `sextic_low_zero_products`, `sextic_middle_coeff_bounds`, `no_sextic_exception_low`, `no_sextic_exception_high`, `binaryMonic_deg_six_handled_classes`.
+
+
+## v0.1.32 additions (2026-12-22)
+- `GbWork/PaperScanBinaryMonic8.lean` (EXIT=0, zero sorry): `PaperScanDeg6.binaryMonic_deg_six` — UNCONDITIONAL degree-6 case of the unfair 0–1 polynomial conjecture (key lemma `sextic_end_diagonals`; inlines the deg≤5 base).

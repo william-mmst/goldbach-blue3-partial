@@ -186,3 +186,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.31 增补（2026-12-22）
 - `GbWork/PaperScanBinaryMonic7.lean`（694 行，EXIT=0，零 sorry）：deg=6 情形结构阶段成果（二值因子、低端/倒数例外排除等）。
+
+
+## v0.1.32 增补（2026-12-22）
+- `GbWork/PaperScanBinaryMonic8.lean`（EXIT=0，零 sorry）：无条件 deg=6 情形 `binaryMonic_deg_six`（关键引理 sextic_end_diagonals）。

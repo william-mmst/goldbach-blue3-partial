@@ -187,3 +187,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.28 additions (2026-12-22)
 - `GbWork/PaperScanBinaryMonic4.lean` (3068 lines, EXIT=0, zero sorry): `PaperScan.binaryMonic_deg_five_not_exceptional` — degree-5 case of the unfair 0–1 polynomial conjecture reduced to two exceptional shapes X^5 + t X^2 + 1 and X^5 + t X^3 + 1 (0<t<1); auxiliary `quintic_low_shape`, `quintic_binary_cofactor`, `binaryMonic_deg_five_normalized_not_exceptional`.
+
+
+## v0.1.29 additions (2026-12-22)
+- `GbWork/PaperScanBinaryMonic5.lean` (962 lines, EXIT=0, zero sorry): `PaperScanExc5.no_exceptional_factors_monic` — the two exceptional degree-5 shapes X^5 + t X^2 + 1 and X^5 + t X^3 + 1 (0<t<1) are impossible (q_n recurrence forced to polynomial P_46(t) < 0 by Bernstein certificates). Together with PaperScanBinaryMonic4 this removes the exceptions for deg = 5.

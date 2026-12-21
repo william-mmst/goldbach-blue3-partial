@@ -110,3 +110,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.12 增补（2026-12-21）
 - `GbWork/IrvingLeatherFinal.lean`（2148 行，EXIT=0，零 sorry）：自包含合并，证明**无条件下界** `GbWork.IrvingLeather.lower_bound (k : ℕ) : A k ≤ M (2^k)`。
+
+
+## v0.1.13 增补（2026-12-21）
+- `GbWork/Gn19Lemmas.lean`（EXIT=0，零 sorry）：gn19 条件性研究的引理 L1/L2/L3/L4/L6/L7（Cauchy–Schwarz、加性能量恒等式、Chebyshev 支持界、间隙下界 `2(2j+1) ≤ p_{(j+1)²}−p_{j²}`、抽象二阶矩判据、加权差能量恒等式）。

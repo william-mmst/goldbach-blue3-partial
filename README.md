@@ -123,3 +123,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.12 additions (2026-12-21)
 - `GbWork/IrvingLeatherFinal.lean` (2148 lines, EXIT=0, zero sorry, axioms propext/Classical.choice/Quot.sound): self-contained merge proving the UNCONDITIONAL lower bound `GbWork.IrvingLeather.lower_bound (k : ℕ) : A k ≤ M (2^k)` (via `card_validT_eq_A` + `lower_bound_of_card`); also `irving_leather_lower_bound`, bridge lemmas `A_eq_countA`, `valid_iff_countValid`, `card_validT_eq_A_bridge`.
+
+
+## v0.1.13 additions (2026-12-21)
+- `GbWork/Gn19Lemmas.lean` (EXIT=0, zero sorry): lemmas for the gn19 conditional study — `L1_support_mul_second_moment_ge` (Cauchy–Schwarz), `L2_addEnergy_eq_difference_sum` / `L2_second_moment_eq_difference_sum` (additive energy), `L3_chebyshev_support_bound`, `L4_squareIndexPrime_gap` (`2*(2j+1) ≤ p_{(j+1)^2} − p_{j^2}` for j≥2), `L6_abstract_second_moment`, and L7 weighted difference-energy identities.

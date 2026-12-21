@@ -198,3 +198,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.34 增补（2026-12-22）
 - `GbWork/PaperScanBinaryMonic10.lean`（6852 行，EXIT=0，零 sorry）：新增 `no_binary_shape_k1` 消去样板定理；无条件 deg7 仍 open。
+
+
+## v0.1.35 增补（2026-12-22）
+- `GbWork/PaperScanBinaryMonic11.lean`（8419 行，EXIT=0，零 sorry）：排除 deg7 幸存形状 k=3 与 k=4（no_binary_shape_k3/k4）。8 个中排掉 2 个，剩 6 个及端对角线分类未完成。

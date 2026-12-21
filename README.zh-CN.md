@@ -134,3 +134,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.18 增补（2026-12-22）
 - `GbWork/Oddtwin.lean`（700 行，EXIT=0，零 sorry）：twin-primes oddtwin 题的边界情形（k=0 与 deg H=0 完整，C=1）。
+
+
+## v0.1.19 增补（2026-12-22）
+- `GbWork/NewDeskCayleyWitness.lean`（EXIT=0，零 sorry）：F₃³ 上 27 点 10-正则 Cayley 图的 5 条 Hamilton 圈显式分解见证（decide 核验）；`GbWork/NewDeskCores.lean`：新 desk 任务审计定义 + 4 条小引理。

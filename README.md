@@ -147,3 +147,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.18 additions (2026-12-22)
 - `GbWork/Oddtwin.lean` (700 lines, EXIT=0, zero sorry): boundary cases for the twin-primes oddtwin tasks — `cusp_infinity_shell_k0` (k=0 case, C=1), `cusp_finite_hermite_deg_zero` (deg H = 0 case, C=1), with matrix identities `N_W0_right_eq`, `N_diag_left_eq`.
+
+
+## v0.1.19 additions (2026-12-22)
+- `GbWork/NewDeskCayleyWitness.lean` (EXIT=0, zero sorry): explicit witness `f33_k5_hamilton_decomposition` — F_3^3 (27 vertices, 10-regular Cayley graph) decomposed into 5 Hamiltonian cycles (checked by decide); `GbWork/NewDeskCores.lean` (EXIT=0, zero sorry): audit definitions and 4 small lemmas for the new-desk tasks.

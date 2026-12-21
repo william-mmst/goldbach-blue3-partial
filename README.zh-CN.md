@@ -158,3 +158,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.24 增补（2026-12-22）
 - `GbWork/YoungRefCorner.lean`（EXIT=0，零 sorry）：`YoungRef.tight_corner_forces` 紧角强制/禁止边的互补松弛机制。
+
+
+## v0.1.25 增补（2026-12-22）
+- `GbWork/PaperScanBinaryMonic.lean`（210 行，EXIT=0，零 sorry）：unfair 0–1 多项式猜想（MO 339137）的 deg=1 情形。

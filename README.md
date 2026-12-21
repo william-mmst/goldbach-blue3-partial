@@ -171,3 +171,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.24 additions (2026-12-22)
 - `GbWork/YoungRefCorner.lean` (EXIT=0, zero sorry): `YoungRef.tight_corner_forces` — complementary-slackness force/prohibit mechanism for tight corners (any k-matching saturating the prefix cut must contain all southeast-corner edges and avoid the northwest rectangle).
+
+
+## v0.1.25 additions (2026-12-22)
+- `GbWork/PaperScanBinaryMonic.lean` (210 lines, EXIT=0, zero sorry): `PaperScan.binaryMonic_deg_one` — the degree-1 case of the unfair 0-1 polynomial conjecture (binary monic factors, MathOverflow 339137).

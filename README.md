@@ -175,3 +175,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.25 additions (2026-12-22)
 - `GbWork/PaperScanBinaryMonic.lean` (210 lines, EXIT=0, zero sorry): `PaperScan.binaryMonic_deg_one` — the degree-1 case of the unfair 0-1 polynomial conjecture (binary monic factors, MathOverflow 339137).
+
+
+## v0.1.26 additions (2026-12-22)
+- `GbWork/PaperScanBinaryMonic2.lean` (1293 lines, EXIT=0, zero sorry): `PaperScan.binaryMonic_deg_le_three` (and deg_two/deg_three) — degree ≤ 3 cases of the unfair 0–1 polynomial conjecture (binary monic factors).

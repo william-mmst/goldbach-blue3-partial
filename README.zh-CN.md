@@ -162,3 +162,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.25 增补（2026-12-22）
 - `GbWork/PaperScanBinaryMonic.lean`（210 行，EXIT=0，零 sorry）：unfair 0–1 多项式猜想（MO 339137）的 deg=1 情形。
+
+
+## v0.1.26 增补（2026-12-22）
+- `GbWork/PaperScanBinaryMonic2.lean`（1293 行，EXIT=0，零 sorry）：`binaryMonic_deg_le_three` 等——unfair 0–1 多项式猜想的 deg≤3 情形。

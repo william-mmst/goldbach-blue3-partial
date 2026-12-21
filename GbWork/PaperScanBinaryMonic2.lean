@@ -1,0 +1,1293 @@
+import Mathlib
+
+/-!
+# `PaperScan`: the unfair 0-1 polynomial conjecture in small degrees
+
+MathOverflow 339137 asks whether monic real polynomials `P, Q` with
+nonnegative coefficients must themselves have `0/1` coefficients when `P * Q`
+does.
+
+This file proves the cases `deg P ≤ 3`, together with the individual exact
+degree results `binaryMonic_deg_one`, `binaryMonic_deg_two`,
+`binaryMonic_deg_three` and the wrappers `binaryMonic_deg_le_two` and
+`binaryMonic_deg_le_three`.  The proofs are elementary coefficient comparison;
+one first factors out the first nonzero coefficient of `Q`, then splits
+according to the lower coefficients of `P`.
+-/
+
+open Polynomial
+
+namespace PaperScan
+
+/-- Degree-one case (inlined so that this file needs no imported olean). -/
+theorem binaryMonic_deg_one
+    (P Q : Polynomial ℝ) (hP : P.Monic) (hQ : Q.Monic)
+    (hPdeg : P.natDegree = 1)
+    (hPnn : ∀ i, 0 ≤ P.coeff i) (hQnn : ∀ i, 0 ≤ Q.coeff i)
+    (hR : ∀ i, (P * Q).coeff i = 0 ∨ (P * Q).coeff i = 1) :
+    (∀ i, P.coeff i = 0 ∨ P.coeff i = 1) ∧
+      (∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1) := by
+  set a : ℝ := P.coeff 0 with ha_def
+  have ha_nonneg : 0 ≤ a := hPnn 0
+  have hPform : P = X + C a := by
+    ext i
+    match i with
+    | 0 => simp [a]
+    | 1 =>
+        have h1 : P.coeff 1 = 1 := by
+          rw [← hPdeg]
+          exact hP.coeff_natDegree
+        simp [h1]
+    | (k + 2) =>
+        have hlt : P.natDegree < k + 2 := by omega
+        rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt]
+        simp [Polynomial.coeff_X]
+  have hr : ∀ k : ℕ, (P * Q).coeff k =
+      (if k = 0 then 0 else Q.coeff (k - 1)) + a * Q.coeff k := by
+    intro k
+    conv_lhs => rw [hPform]
+    rw [add_mul, Polynomial.coeff_add, Polynomial.coeff_C_mul]
+    by_cases hk : k = 0
+    · subst hk
+      simp
+    · obtain ⟨k', rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk
+      simp [Polynomial.coeff_X_mul]
+  have hR' : ∀ k : ℕ,
+      ((if k = 0 then 0 else Q.coeff (k - 1)) + a * Q.coeff k = 0) ∨
+        ((if k = 0 then 0 else Q.coeff (k - 1)) + a * Q.coeff k = 1) := by
+    intro k
+    have := hR k
+    rwa [hr k] at this
+  rcases Nat.eq_zero_or_pos Q.natDegree with hm0 | hmpos
+  · have hQone : Q = 1 := by
+      ext i
+      rcases Nat.eq_zero_or_pos i with rfl | hi
+      · have : Q.coeff 0 = 1 := by
+          rw [← hm0]
+          exact hQ.coeff_natDegree
+        simpa using this
+      · have hlt : Q.natDegree < i := by omega
+        rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt]
+        rw [Polynomial.coeff_one, if_neg (by omega : ¬ i = 0)]
+    refine ⟨?_, ?_⟩
+    · intro i
+      have := hR i
+      rw [hQone, mul_one] at this
+      exact this
+    · intro i
+      rw [hQone]
+      by_cases hi : i = 0
+      · subst hi; right; simp [Polynomial.coeff_one]
+      · left; rw [Polynomial.coeff_one, if_neg hi]
+  · set m : ℕ := Q.natDegree with hm_def
+    have hqm : Q.coeff m = 1 := hQ.coeff_natDegree
+    have hqtop : Q.coeff (m + 1) = 0 := by
+      apply Polynomial.coeff_eq_zero_of_natDegree_lt
+      omega
+    have hled : Q.coeff (m - 1) + a = 0 ∨ Q.coeff (m - 1) + a = 1 := by
+      have h := hR' m
+      have hmne : m ≠ 0 := by omega
+      simp only [if_neg hmne] at h
+      rwa [hqm, mul_one] at h
+    have ha_le_one : a ≤ 1 := by
+      have hqnn : 0 ≤ Q.coeff (m - 1) := hQnn (m - 1)
+      rcases hled with h | h <;> linarith
+    by_cases ha0 : a = 0
+    · have hQ01 : ∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1 := by
+        intro i
+        by_cases him : i = m
+        · subst him; right; exact hqm
+        · by_cases himlt : i < m
+          · have h := hR' (i + 1)
+            have hne : i + 1 ≠ 0 := by omega
+            simp only [if_neg hne, Nat.add_sub_cancel, ha0, zero_mul, add_zero] at h
+            exact h
+          · have hlt : Q.natDegree < i := by omega
+            left
+            exact Polynomial.coeff_eq_zero_of_natDegree_lt hlt
+      refine ⟨?_, hQ01⟩
+      intro i
+      rw [hPform, ha0]
+      by_cases hi0 : i = 0
+      · subst hi0; simp
+      · by_cases hi1 : i = 1
+        · subst hi1; simp
+        · have h1i : ¬ (1 : ℕ) = i := by omega
+          have : (X + C (0 : ℝ)).coeff i = 0 := by
+            simp [Polynomial.coeff_X, Polynomial.coeff_C, hi0, h1i]
+          rw [this]; left; rfl
+    · have hapos : 0 < a := lt_of_le_of_ne ha_nonneg (Ne.symm ha0)
+      have hex : ∃ j, Q.coeff j ≠ 0 := ⟨m, by rw [hqm]; norm_num⟩
+      let j := Nat.find hex
+      have hqj_ne : Q.coeff j ≠ 0 := Nat.find_spec hex
+      have hqj_pos : 0 < Q.coeff j := lt_of_le_of_ne (hQnn j) (Ne.symm hqj_ne)
+      have hq_below : ∀ i < j, Q.coeff i = 0 := by
+        intro i hi
+        by_contra hne
+        exact Nat.find_min hex hi hne
+      have hrj : a * Q.coeff j = 0 ∨ a * Q.coeff j = 1 := by
+        have h := hR' j
+        by_cases hj0 : j = 0
+        · simpa [hj0] using h
+        · have hprev : Q.coeff (j - 1) = 0 := hq_below (j - 1) (by omega)
+          have hsub : j - 1 + 1 = j := by omega
+          simp only [if_neg hj0, hprev, zero_add] at h
+          exact h
+      have haqj : a * Q.coeff j = 1 := by
+        rcases hrj with h | h
+        · nlinarith
+        · exact h
+      have hrj1 : Q.coeff j + a * Q.coeff (j + 1) = 0 ∨
+          Q.coeff j + a * Q.coeff (j + 1) = 1 := by
+        have h := hR' (j + 1)
+        have hne : j + 1 ≠ 0 := by omega
+        simp only [if_neg hne, Nat.add_sub_cancel] at h
+        exact h
+      have hqj_le_one : Q.coeff j ≤ 1 := by
+        have hnext : 0 ≤ a * Q.coeff (j + 1) := mul_nonneg ha_nonneg (hQnn (j + 1))
+        rcases hrj1 with h | h <;> linarith
+      have ha_eq_one : a = 1 := by
+        nlinarith
+      have hqj_eq_one : Q.coeff j = 1 := by
+        nlinarith
+      have hqj1_zero : Q.coeff (j + 1) = 0 := by
+        have hnext : 0 ≤ a * Q.coeff (j + 1) := mul_nonneg ha_nonneg (hQnn (j + 1))
+        rcases hrj1 with h | h
+        · nlinarith
+        · nlinarith
+      have hup : ∀ t : ℕ, Q.coeff (j + 1 + t) = 0 ∨ Q.coeff (j + 1 + t) = 1 := by
+        intro t
+        induction t with
+        | zero => left; simpa using hqj1_zero
+        | succ t ih =>
+            have hgoal : j + 1 + (t + 1) = j + 2 + t := by omega
+            rw [hgoal]
+            have hk := hR' (j + 2 + t)
+            have hne : j + 2 + t ≠ 0 := by omega
+            have hidx : j + 2 + t - 1 = j + 1 + t := by omega
+            simp only [if_neg hne, hidx, ha_eq_one, one_mul] at hk
+            rcases ih with h0 | h1
+            · rw [h0, zero_add] at hk
+              exact hk
+            · rw [h1] at hk
+              have hnn := hQnn (j + 2 + t)
+              rcases hk with h | h
+              · exfalso; linarith
+              · left; linarith
+      have hQ01 : ∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1 := by
+        intro i
+        by_cases hlt : i < j
+        · left; exact hq_below i hlt
+        · by_cases heq : i = j
+          · subst heq; right; exact hqj_eq_one
+          · have hge : j + 1 ≤ i := by omega
+            obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hge
+            exact hup t
+      have hP01 : ∀ i, P.coeff i = 0 ∨ P.coeff i = 1 := by
+        intro i
+        rw [hPform, ha_eq_one]
+        by_cases hi0 : i = 0
+        · subst hi0
+          right
+          simp [Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_one]
+        · by_cases hi1 : i = 1
+          · subst hi1
+            right
+            simp [Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_one]
+          · left
+            have h1i : ¬ (1 : ℕ) = i := by omega
+            simp [Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_one, hi0, h1i]
+      exact ⟨hP01, hQ01⟩
+
+private lemma eq_quadratic_of_monic_natDegree_two
+    (P : Polynomial ℝ) (hP : P.Monic) (hPdeg : P.natDegree = 2) :
+    P = X ^ 2 + C (P.coeff 1) * X + C (P.coeff 0) := by
+  ext i
+  match i with
+  | 0 => simp
+  | 1 => simp
+  | 2 =>
+      have h2 : P.coeff 2 = 1 := by
+        rw [← hPdeg]
+        exact hP.coeff_natDegree
+      simp [h2, Polynomial.coeff_X_pow]
+  | (k + 3) =>
+      have hlt : P.natDegree < k + 3 := by omega
+      rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt]
+      simp [Polynomial.coeff_X_pow]
+
+private lemma coeff_quad_shift
+    (Q : Polynomial ℝ) (a b : ℝ) (k : ℕ) :
+    ((X ^ 2 + C a * X + C b) * Q).coeff (k + 2) =
+      Q.coeff k + a * Q.coeff (k + 1) + b * Q.coeff (k + 2) := by
+  have hform : (X ^ 2 + C a * X + C b : Polynomial ℝ) * Q =
+      X ^ 2 * Q + X * (C a * Q) + C b * Q := by ring
+  rw [hform, Polynomial.coeff_add, Polynomial.coeff_add,
+    Polynomial.coeff_X_pow_mul, Polynomial.coeff_X_mul,
+    Polynomial.coeff_C_mul, Polynomial.coeff_C_mul]
+
+private lemma coeff_quad_zero
+    (Q : Polynomial ℝ) (a b : ℝ) :
+    ((X ^ 2 + C a * X + C b) * Q).coeff 0 = b * Q.coeff 0 := by
+  have hform : (X ^ 2 + C a * X + C b : Polynomial ℝ) * Q =
+      X ^ 2 * Q + X * (C a * Q) + C b * Q := by ring
+  rw [hform, Polynomial.coeff_add, Polynomial.coeff_add,
+    Polynomial.coeff_X_mul_zero, Polynomial.coeff_C_mul]
+  simp [Polynomial.coeff_X_pow_mul']
+
+private lemma coeff_quad_one
+    (Q : Polynomial ℝ) (a b : ℝ) :
+    ((X ^ 2 + C a * X + C b) * Q).coeff 1 =
+      a * Q.coeff 0 + b * Q.coeff 1 := by
+  have hform : (X ^ 2 + C a * X + C b : Polynomial ℝ) * Q =
+      X ^ 2 * Q + X * (C a * Q) + C b * Q := by ring
+  rw [hform, Polynomial.coeff_add, Polynomial.coeff_add,
+    Polynomial.coeff_X_pow_mul', Polynomial.coeff_X_mul,
+    Polynomial.coeff_C_mul, Polynomial.coeff_C_mul]
+  norm_num
+
+private lemma binaryMonic_deg_two_normalized
+    (P Q : Polynomial ℝ) (hP : P.Monic) (hQ : Q.Monic)
+    (hPdeg : P.natDegree = 2)
+    (hPnn : ∀ i, 0 ≤ P.coeff i) (hQnn : ∀ i, 0 ≤ Q.coeff i)
+    (hR : ∀ i, (P * Q).coeff i = 0 ∨ (P * Q).coeff i = 1)
+    (hbpos : 0 < P.coeff 0) (hq0ne : Q.coeff 0 ≠ 0) :
+    (∀ i, P.coeff i = 0 ∨ P.coeff i = 1) ∧
+      (∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1) := by
+  set a : ℝ := P.coeff 1 with ha_def
+  set b : ℝ := P.coeff 0 with hb_def
+  have ha0 : 0 ≤ a := hPnn 1
+  have hbpos' : 0 < b := hbpos
+  have hq0pos : 0 < Q.coeff 0 :=
+    lt_of_le_of_ne (hQnn 0) (Ne.symm hq0ne)
+  have hPform : P = X ^ 2 + C a * X + C b := by
+    simpa [a, b] using eq_quadratic_of_monic_natDegree_two P hP hPdeg
+  have hr : ∀ k : ℕ,
+      Q.coeff k + a * Q.coeff (k + 1) + b * Q.coeff (k + 2) = 0 ∨
+        Q.coeff k + a * Q.coeff (k + 1) + b * Q.coeff (k + 2) = 1 := by
+    intro k
+    have h := hR (k + 2)
+    rw [hPform, coeff_quad_shift] at h
+    exact h
+  have hr0 : b * Q.coeff 0 = 0 ∨ b * Q.coeff 0 = 1 := by
+    have h := hR 0
+    rwa [hPform, coeff_quad_zero] at h
+  have hr1 : a * Q.coeff 0 + b * Q.coeff 1 = 0 ∨
+      a * Q.coeff 0 + b * Q.coeff 1 = 1 := by
+    have h := hR 1
+    rwa [hPform, coeff_quad_one] at h
+  set m : ℕ := Q.natDegree with hm_def
+  have hqm : Q.coeff m = 1 := hQ.coeff_natDegree
+  have hzero : ∀ k, m < k → Q.coeff k = 0 := by
+    intro k hk
+    apply Polynomial.coeff_eq_zero_of_natDegree_lt
+    omega
+  rcases Nat.eq_zero_or_pos m with hm0 | hmpos
+  · have hQone : Q = 1 := by
+      ext i
+      rcases Nat.eq_zero_or_pos i with rfl | hi
+      · have h0 : Q.coeff 0 = 1 := by
+          have := hqm
+          rw [hm0] at this
+          exact this
+        simpa using h0
+      · have hlt : Q.natDegree < i := by omega
+        rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt]
+        rw [Polynomial.coeff_one, if_neg (by omega : ¬ i = 0)]
+    refine ⟨?_, ?_⟩
+    · intro i
+      have h := hR i
+      rw [hQone, mul_one] at h
+      exact h
+    · intro i
+      rw [hQone]
+      by_cases hi : i = 0
+      · subst hi; right; simp [Polynomial.coeff_one]
+      · left; rw [Polynomial.coeff_one, if_neg hi]
+  · have hbq0pos : 0 < b * Q.coeff 0 := mul_pos hbpos' hq0pos
+    have hbq0 : b * Q.coeff 0 = 1 := by
+      rcases hr0 with h | h
+      · linarith
+      · exact h
+    have hb_le_one : b ≤ 1 := by
+      rcases Nat.lt_or_ge m 2 with hm2 | hm2
+      · have hm1 : m = 1 := by omega
+        have h := hr1
+        have hq1m : Q.coeff 1 = 1 := by
+          have := hqm
+          rw [hm1] at this
+          exact this
+        rw [hq1m] at h
+        have hnonneg : 0 ≤ a * Q.coeff 0 := mul_nonneg ha0 (hQnn 0)
+        rcases h with h | h <;> linarith
+      · obtain ⟨t, ht⟩ := Nat.exists_eq_add_of_le hm2
+        have h := hr t
+        have hqt : Q.coeff (t + 2) = 1 := by
+          have htm : t + 2 = m := by omega
+          rw [htm]
+          exact hqm
+        rw [hqt] at h
+        have hn1 : 0 ≤ Q.coeff t := hQnn t
+        have hn2 : 0 ≤ a * Q.coeff (t + 1) := mul_nonneg ha0 (hQnn (t + 1))
+        rcases h with h | h <;> linarith
+    have hq0_le_one : Q.coeff 0 ≤ 1 := by
+      have h := hr 0
+      have ha1 : 0 ≤ a * Q.coeff 1 := mul_nonneg ha0 (hQnn 1)
+      have hb2 : 0 ≤ b * Q.coeff 2 := mul_nonneg hbpos'.le (hQnn 2)
+      rcases h with h | h <;> linarith
+    have hb_ge_one : 1 ≤ b := by
+      by_contra hnot
+      have hblt : b < 1 := lt_of_not_ge hnot
+      have hmul_lt : b * Q.coeff 0 < 1 := by
+        calc
+          b * Q.coeff 0 < 1 * Q.coeff 0 :=
+            mul_lt_mul_of_pos_right hblt hq0pos
+          _ = Q.coeff 0 := one_mul _
+          _ ≤ 1 := hq0_le_one
+      linarith
+    have hb_eq_one : b = 1 := le_antisymm hb_le_one hb_ge_one
+    have hq0_eq_one : Q.coeff 0 = 1 := by
+      rw [hb_eq_one, one_mul] at hbq0
+      exact hbq0
+    have hr2 : 1 + a * Q.coeff 1 + Q.coeff 2 = 0 ∨
+        1 + a * Q.coeff 1 + Q.coeff 2 = 1 := by
+      have h := hr 0
+      simpa [hb_eq_one, hq0_eq_one] using h
+    have haq1_nonneg : 0 ≤ a * Q.coeff 1 := mul_nonneg ha0 (hQnn 1)
+    have hq2_nonneg : 0 ≤ Q.coeff 2 := hQnn 2
+    have haq1_zero : a * Q.coeff 1 = 0 := by
+      rcases hr2 with h | h <;> linarith
+    have hq2_zero : Q.coeff 2 = 0 := by
+      rcases hr2 with h | h <;> linarith
+    by_cases ha_zero : a = 0
+    · have hrec0 : ∀ k : ℕ,
+          Q.coeff k + Q.coeff (k + 2) = 0 ∨
+            Q.coeff k + Q.coeff (k + 2) = 1 := by
+        intro k
+        have h := hr k
+        simpa [ha_zero, hb_eq_one] using h
+      have hP01 : ∀ i, P.coeff i = 0 ∨ P.coeff i = 1 := by
+        intro i
+        rw [hPform, ha_zero, hb_eq_one]
+        match i with
+        | 0 => right; simp [Polynomial.coeff_one]
+        | 1 => left; simp [Polynomial.coeff_one]
+        | 2 => right; simp [Polynomial.coeff_one]
+        | (k + 3) => left; simp [Polynomial.coeff_X_pow, Polynomial.coeff_one]
+      have htop : Q.coeff (m - 1) = 0 ∨ Q.coeff (m - 1) = 1 := by
+        have h := hrec0 (m - 1)
+        have hidx : (m - 1) + 2 = m + 1 := by omega
+        have hz : Q.coeff (m + 1) = 0 := hzero (m + 1) (by omega)
+        rw [hidx, hz, add_zero] at h
+        exact h
+      have hdownAux : ∀ r, r ≤ m → Q.coeff (m - r) = 0 ∨ Q.coeff (m - r) = 1 := by
+        intro r
+        induction r using Nat.strong_induction_on with
+        | ind r ih =>
+            intro hr
+            by_cases hr0 : r = 0
+            · subst hr0
+              simp
+              right
+              exact hqm
+            · by_cases hr1 : r = 1
+              · subst hr1
+                simpa using htop
+              · have hr2 : 2 ≤ r := by omega
+                have hsmall : r - 2 < r := by omega
+                have hle : r - 2 ≤ m := by omega
+                have hq2 : Q.coeff (m - (r - 2)) = 0 ∨
+                    Q.coeff (m - (r - 2)) = 1 := ih (r - 2) hsmall hle
+                have hrec := hrec0 (m - r)
+                have hidx : m - r + 2 = m - (r - 2) := by omega
+                rw [hidx] at hrec
+                rcases hq2 with hq2 | hq2
+                · rw [hq2, add_zero] at hrec
+                  exact hrec
+                · left
+                  rw [hq2] at hrec
+                  rcases hrec with h | h <;> linarith [hQnn (m - r)]
+      have hdown : ∀ j, j ≤ m → Q.coeff j = 0 ∨ Q.coeff j = 1 := by
+        intro j hj
+        have h := hdownAux (m - j) (by omega)
+        have hidx : m - (m - j) = j := by omega
+        rwa [hidx] at h
+      have hQ01 : ∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1 := by
+        intro i
+        by_cases hi : i ≤ m
+        · exact hdown i hi
+        · left
+          exact hzero i (by omega)
+      exact ⟨hP01, hQ01⟩
+    · have hapos : 0 < a := lt_of_le_of_ne ha0 (Ne.symm ha_zero)
+      have hq1_zero : Q.coeff 1 = 0 :=
+        (mul_eq_zero.mp haq1_zero).resolve_left ha_zero
+      have hm_ge3 : 3 ≤ m := by
+        rcases Nat.lt_or_ge m 3 with hlt | hge
+        · have h1or2 : m = 1 ∨ m = 2 := by omega
+          rcases h1or2 with hm1 | hm2
+          · rw [hm1] at hqm
+            rw [hq1_zero] at hqm
+            exfalso
+            exact zero_ne_one hqm
+          · rw [hm2] at hqm
+            rw [hq2_zero] at hqm
+            exfalso
+            exact zero_ne_one hqm
+        · exact hge
+      have htop01 : Q.coeff (m - 1) + a = 0 ∨ Q.coeff (m - 1) + a = 1 := by
+        have h := hr (m - 1)
+        have hidx2 : (m - 1) + 2 = m + 1 := by omega
+        have hidx1 : (m - 1) + 1 = m := by omega
+        have hz : Q.coeff (m + 1) = 0 := hzero (m + 1) (by omega)
+        rw [hidx2, hidx1, hz, hb_eq_one, hqm] at h
+        simpa using h
+      have hrm01 : Q.coeff (m - 2) + a * Q.coeff (m - 1) + 1 = 0 ∨
+          Q.coeff (m - 2) + a * Q.coeff (m - 1) + 1 = 1 := by
+        have h := hr (m - 2)
+        have hidx0 : (m - 2) + 2 = m := by omega
+        have hidx1 : (m - 2) + 1 = m - 1 := by omega
+        rw [hidx0, hidx1, hb_eq_one, hqm] at h
+        simpa using h
+      have hn1 : 0 ≤ Q.coeff (m - 2) := hQnn _
+      have hn2 : 0 ≤ a * Q.coeff (m - 1) := mul_nonneg ha0 (hQnn _)
+      have hsum_zero : Q.coeff (m - 2) + a * Q.coeff (m - 1) = 0 := by
+        rcases hrm01 with h | h <;> linarith
+      have haqm1_zero : a * Q.coeff (m - 1) = 0 := by linarith
+      have hqm1_zero : Q.coeff (m - 1) = 0 :=
+        (mul_eq_zero.mp haqm1_zero).resolve_left ha_zero
+      have ha_eq_one : a = 1 := by
+        rcases htop01 with h | h <;> linarith
+      have hP01 : ∀ i, P.coeff i = 0 ∨ P.coeff i = 1 := by
+        intro i
+        rw [hPform, ha_eq_one, hb_eq_one]
+        match i with
+        | 0 => right; simp [Polynomial.coeff_one]
+        | 1 => right; simp [Polynomial.coeff_X, Polynomial.coeff_one]
+        | 2 => right; simp [Polynomial.coeff_X, Polynomial.coeff_one]
+        | (k + 3) => left; simp [Polynomial.coeff_X, Polynomial.coeff_X_pow,
+            Polynomial.coeff_one]
+      have hrec1 : ∀ k : ℕ,
+          Q.coeff k + Q.coeff (k + 1) + Q.coeff (k + 2) = 0 ∨
+            Q.coeff k + Q.coeff (k + 1) + Q.coeff (k + 2) = 1 := by
+        intro k
+        have h := hr k
+        simpa [ha_eq_one, hb_eq_one] using h
+      have hQ01 : ∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1 := by
+        intro i
+        induction i using Nat.strong_induction_on with
+        | ind i ih =>
+            match i with
+            | 0 => right; exact hq0_eq_one
+            | 1 => left; exact hq1_zero
+            | 2 => left; exact hq2_zero
+            | (k + 3) =>
+                have hrec := hrec1 (k + 1)
+                have hidx : k + 1 + 2 = k + 3 := by omega
+                rw [hidx] at hrec
+                have h1 : Q.coeff (k + 1) = 0 ∨ Q.coeff (k + 1) = 1 :=
+                  ih (k + 1) (by omega)
+                have h2 : Q.coeff (k + 2) = 0 ∨ Q.coeff (k + 2) = 1 :=
+                  ih (k + 2) (by omega)
+                rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2
+                · simpa [h1, h2] using hrec
+                · left
+                  rw [h1, h2] at hrec
+                  rcases hrec with h | h <;> linarith [hQnn (k + 3)]
+                · left
+                  rw [h1, h2] at hrec
+                  rcases hrec with h | h <;> linarith [hQnn (k + 3)]
+                · rw [h1, h2] at hrec
+                  rcases hrec with h | h <;> linarith [hQnn (k + 3)]
+      exact ⟨hP01, hQ01⟩
+
+/-- The quadratic monic case of the unfair 0-1 polynomial conjecture. -/
+theorem binaryMonic_deg_two
+    (P Q : Polynomial ℝ) (hP : P.Monic) (hQ : Q.Monic)
+    (hPdeg : P.natDegree = 2)
+    (hPnn : ∀ i, 0 ≤ P.coeff i) (hQnn : ∀ i, 0 ≤ Q.coeff i)
+    (hR : ∀ i, (P * Q).coeff i = 0 ∨ (P * Q).coeff i = 1) :
+    (∀ i, P.coeff i = 0 ∨ P.coeff i = 1) ∧
+      (∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1) := by
+  set a : ℝ := P.coeff 1 with ha_def
+  set b : ℝ := P.coeff 0 with hb_def
+  have hb_nonneg : 0 ≤ b := hPnn 0
+  have hPform : P = X ^ 2 + C a * X + C b := by
+    simpa [a, b] using eq_quadratic_of_monic_natDegree_two P hP hPdeg
+  by_cases hb0 : b = 0
+  · have hPfac : P = X * (X + C a) := by
+      rw [hPform, hb0]
+      simp
+      ring
+    have hR' : ∀ i, ((X + C a) * Q).coeff i = 0 ∨
+        ((X + C a) * Q).coeff i = 1 := by
+      intro i
+      have h := hR (i + 1)
+      have hprod : P * Q = X * ((X + C a) * Q) := by
+        rw [hPfac]
+        ring
+      have hcoeff : (P * Q).coeff (i + 1) = ((X + C a) * Q).coeff i := by
+        rw [hprod, Polynomial.coeff_X_mul]
+      rw [hcoeff] at h
+      exact h
+    have hLin_nn : ∀ i, 0 ≤ (X + C a).coeff i := by
+      intro i
+      have hcoef : P.coeff (i + 1) = (X + C a).coeff i := by
+        rw [hPfac, Polynomial.coeff_X_mul]
+      rw [← hcoef]
+      exact hPnn (i + 1)
+    have hres := binaryMonic_deg_one (X + C a) Q (monic_X_add_C a) hQ
+      (by simp) hLin_nn hQnn hR'
+    rcases hres with ⟨hline, hQ01⟩
+    have hP01 : ∀ i, P.coeff i = 0 ∨ P.coeff i = 1 := by
+      intro i
+      rcases Nat.eq_zero_or_pos i with hi0 | hipos
+      · subst hi0
+        left
+        rw [hPfac]
+        simp
+      · obtain ⟨j, rfl⟩ :=
+          Nat.exists_eq_succ_of_ne_zero (by omega : i ≠ 0)
+        rw [hPfac, Polynomial.coeff_X_mul]
+        exact hline j
+    exact ⟨hP01, hQ01⟩
+  · have hbpos : 0 < b := lt_of_le_of_ne hb_nonneg (Ne.symm hb0)
+    by_cases hq0 : Q.coeff 0 = 0
+    · have hex : ∃ j, Q.coeff j ≠ 0 :=
+        ⟨Q.natDegree, by rw [hQ.coeff_natDegree]; norm_num⟩
+      let t := Nat.find hex
+      have hqt_ne : Q.coeff t ≠ 0 := Nat.find_spec hex
+      have hq_below : ∀ i < t, Q.coeff i = 0 := by
+        intro i hi
+        by_contra hne
+        exact Nat.find_min hex hi hne
+      have htpos : 0 < t := by
+        by_contra hnot
+        have ht0 : t = 0 := by omega
+        apply hqt_ne
+        rw [ht0]
+        exact hq0
+      let Q1 : Polynomial ℝ := divX^[t] Q
+      have iterate_coeff : ∀ (r k : ℕ),
+          (divX^[r] Q).coeff k = Q.coeff (k + r) := by
+        intro r
+        induction r with
+        | zero =>
+            intro k
+            simp
+        | succ r ih =>
+            intro k
+            rw [Function.iterate_succ_apply', Polynomial.coeff_divX, ih (k + 1)]
+            congr 1
+            omega
+      have hQ1coeff : ∀ k, Q1.coeff k = Q.coeff (k + t) := by
+        intro k
+        exact iterate_coeff t k
+      have hQ1q0 : Q1.coeff 0 ≠ 0 := by
+        rw [hQ1coeff 0]
+        simpa using hqt_ne
+      have hQfactor : Q = X ^ t * Q1 := by
+        ext i
+        by_cases hi : i < t
+        · rw [Polynomial.coeff_X_pow_mul']
+          rw [if_neg (by omega : ¬ t ≤ i)]
+          exact hq_below i hi
+        · have hge : t ≤ i := by omega
+          obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hge
+          rw [hd, Nat.add_comm t d, Polynomial.coeff_X_pow_mul, hQ1coeff d]
+      have hQ1monic : Q1.Monic := by
+        have hmul : (X ^ t * Q1).Monic := by
+          rw [← hQfactor]
+          exact hQ
+        exact (monic_X_pow t).of_mul_monic_left hmul
+      have hR1 : ∀ i, (P * Q1).coeff i = 0 ∨ (P * Q1).coeff i = 1 := by
+        intro i
+        have h := hR (i + t)
+        have hprod : P * Q = X ^ t * (P * Q1) := by
+          rw [hQfactor]
+          ring
+        have hcoeff : (P * Q).coeff (i + t) = (P * Q1).coeff i := by
+          rw [hprod, Polynomial.coeff_X_pow_mul]
+        rw [hcoeff] at h
+        exact h
+      have hQ1nn : ∀ i, 0 ≤ Q1.coeff i := by
+        intro i
+        rw [hQ1coeff i]
+        exact hQnn (i + t)
+      have hbposP : 0 < P.coeff 0 := hbpos
+      have hres := binaryMonic_deg_two_normalized P Q1 hP hQ1monic hPdeg
+        hPnn hQ1nn hR1 hbposP hQ1q0
+      rcases hres with ⟨hP01, hQ101⟩
+      have hQ01 : ∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1 := by
+        intro i
+        by_cases hi : i < t
+        · left
+          exact hq_below i hi
+        · have hge : t ≤ i := by omega
+          obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hge
+          rw [hd]
+          have htemp : Q.coeff (t + d) = Q1.coeff d := by
+            rw [hQfactor, Nat.add_comm t d, Polynomial.coeff_X_pow_mul]
+          rw [htemp]
+          exact hQ101 d
+      exact ⟨hP01, hQ01⟩
+    · exact binaryMonic_deg_two_normalized P Q hP hQ hPdeg hPnn hQnn hR
+        hbpos hq0
+
+/-- The monic case with `P.natDegree ≤ 2`. -/
+theorem binaryMonic_deg_le_two
+    (P Q : Polynomial ℝ) (hP : P.Monic) (hQ : Q.Monic)
+    (hPdeg : P.natDegree ≤ 2)
+    (hPnn : ∀ i, 0 ≤ P.coeff i) (hQnn : ∀ i, 0 ≤ Q.coeff i)
+    (hR : ∀ i, (P * Q).coeff i = 0 ∨ (P * Q).coeff i = 1) :
+    (∀ i, P.coeff i = 0 ∨ P.coeff i = 1) ∧
+      (∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1) := by
+  rcases Nat.lt_or_ge P.natDegree 2 with hlt2 | hge2
+  · rcases Nat.lt_or_ge P.natDegree 1 with hlt1 | hge1
+    · have hdeg0 : P.natDegree = 0 := by omega
+      have hPone : P = 1 := by
+        ext i
+        rcases Nat.eq_zero_or_pos i with rfl | hi
+        · have h0 : P.coeff 0 = 1 := by
+            have := hP.coeff_natDegree
+            rw [hdeg0] at this
+            exact this
+          simpa [Polynomial.coeff_one] using h0
+        · have hlt : P.natDegree < i := by omega
+          rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt]
+          rw [Polynomial.coeff_one, if_neg (by omega : ¬ i = 0)]
+      refine ⟨?_, ?_⟩
+      · intro i
+        rw [hPone]
+        by_cases hi : i = 0
+        · subst hi; right; simp [Polynomial.coeff_one]
+        · left; rw [Polynomial.coeff_one, if_neg hi]
+      · intro i
+        have h := hR i
+        rw [hPone, one_mul] at h
+        exact h
+    · have hdeg1 : P.natDegree = 1 := by omega
+      exact binaryMonic_deg_one P Q hP hQ hdeg1 hPnn hQnn hR
+  · have hdeg2 : P.natDegree = 2 := by omega
+    exact binaryMonic_deg_two P Q hP hQ hdeg2 hPnn hQnn hR
+
+/-! ### Cubic case -/
+
+private lemma eq_cubic_of_monic_natDegree_three
+    (P : Polynomial ℝ) (hP : P.Monic) (hPdeg : P.natDegree = 3) :
+    P = X ^ 3 + C (P.coeff 2) * X ^ 2 + C (P.coeff 1) * X + C (P.coeff 0) := by
+  ext i
+  match i with
+  | 0 => simp
+  | 1 => simp
+  | 2 => simp
+  | 3 =>
+      have h3 : P.coeff 3 = 1 := by
+        rw [← hPdeg]
+        exact hP.coeff_natDegree
+      simp [h3, Polynomial.coeff_X_pow]
+  | (k + 4) =>
+      have hlt : P.natDegree < k + 4 := by omega
+      rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt]
+      simp [Polynomial.coeff_X_pow]
+
+private lemma coeff_cubic_shift
+    (Q : Polynomial ℝ) (a b c : ℝ) (k : ℕ) :
+    ((X ^ 3 + C a * X ^ 2 + C b * X + C c) * Q).coeff (k + 3) =
+      Q.coeff k + a * Q.coeff (k + 1) + b * Q.coeff (k + 2) +
+        c * Q.coeff (k + 3) := by
+  have hform : (X ^ 3 + C a * X ^ 2 + C b * X + C c : Polynomial ℝ) * Q =
+      X ^ 3 * Q + X ^ 2 * (C a * Q) + X * (C b * Q) + C c * Q := by ring
+  rw [hform, Polynomial.coeff_add, Polynomial.coeff_add, Polynomial.coeff_add,
+    Polynomial.coeff_X_pow_mul, Polynomial.coeff_X_pow_mul, Polynomial.coeff_X_mul,
+    Polynomial.coeff_C_mul, Polynomial.coeff_C_mul, Polynomial.coeff_C_mul]
+
+private lemma coeff_cubic_zero
+    (Q : Polynomial ℝ) (a b c : ℝ) :
+    ((X ^ 3 + C a * X ^ 2 + C b * X + C c) * Q).coeff 0 =
+      c * Q.coeff 0 := by
+  have hform : (X ^ 3 + C a * X ^ 2 + C b * X + C c : Polynomial ℝ) * Q =
+      X ^ 3 * Q + X ^ 2 * (C a * Q) + X * (C b * Q) + C c * Q := by ring
+  rw [hform]
+  simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul]
+  simp [Polynomial.coeff_X_pow_mul']
+
+private lemma coeff_cubic_one
+    (Q : Polynomial ℝ) (a b c : ℝ) :
+    ((X ^ 3 + C a * X ^ 2 + C b * X + C c) * Q).coeff 1 =
+      b * Q.coeff 0 + c * Q.coeff 1 := by
+  have hform : (X ^ 3 + C a * X ^ 2 + C b * X + C c : Polynomial ℝ) * Q =
+      X ^ 3 * Q + X ^ 2 * (C a * Q) + X * (C b * Q) + C c * Q := by ring
+  have h3 : (X ^ 3 * Q).coeff 1 = 0 := by
+    simp [Polynomial.coeff_X_pow_mul']
+  have h2 : (X ^ 2 * (C a * Q)).coeff 1 = 0 := by
+    simp [Polynomial.coeff_X_pow_mul']
+  have hx : (X * (C b * Q)).coeff 1 = b * Q.coeff 0 := by
+    simp [Polynomial.coeff_C_mul]
+  have hc : (C c * Q).coeff 1 = c * Q.coeff 1 := by
+    simp
+  rw [hform, Polynomial.coeff_add, Polynomial.coeff_add, Polynomial.coeff_add,
+    h3, h2, hx, hc]
+  ring
+
+private lemma coeff_cubic_two
+    (Q : Polynomial ℝ) (a b c : ℝ) :
+    ((X ^ 3 + C a * X ^ 2 + C b * X + C c) * Q).coeff 2 =
+      a * Q.coeff 0 + b * Q.coeff 1 + c * Q.coeff 2 := by
+  have hform : (X ^ 3 + C a * X ^ 2 + C b * X + C c : Polynomial ℝ) * Q =
+      X ^ 3 * Q + X ^ 2 * (C a * Q) + X * (C b * Q) + C c * Q := by ring
+  have h3 : (X ^ 3 * Q).coeff 2 = 0 := by
+    simp [Polynomial.coeff_X_pow_mul']
+  have h2 : (X ^ 2 * (C a * Q)).coeff 2 = a * Q.coeff 0 := by
+    rw [show (2 : ℕ) = 0 + 2 by rfl, Polynomial.coeff_X_pow_mul]
+    simp
+  have hx : (X * (C b * Q)).coeff 2 = b * Q.coeff 1 := by
+    rw [show (2 : ℕ) = 1 + 1 by rfl, Polynomial.coeff_X_mul]
+    simp
+  have hc : (C c * Q).coeff 2 = c * Q.coeff 2 := by
+    simp
+  rw [hform, Polynomial.coeff_add, Polynomial.coeff_add, Polynomial.coeff_add,
+    h3, h2, hx, hc]
+  ring
+
+private lemma mul_binary {x y : ℝ} (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) :
+    x * y = 0 ∨ x * y = 1 := by
+  rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> norm_num
+
+private lemma add_three_binary {x y z w : ℝ}
+    (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) (hz : z = 0 ∨ z = 1)
+    (hw : 0 ≤ w) (h : x + y + z + w = 0 ∨ x + y + z + w = 1) :
+    w = 0 ∨ w = 1 := by
+  rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;>
+    rcases hz with rfl | rfl
+  all_goals
+    rcases h with h | h
+    · left; linarith
+    · first | (left; linarith) | (right; linarith) | linarith
+
+private lemma binaryMonic_deg_three_normalized
+    (P Q : Polynomial ℝ) (hP : P.Monic) (hQ : Q.Monic)
+    (hPdeg : P.natDegree = 3)
+    (hPnn : ∀ i, 0 ≤ P.coeff i) (hQnn : ∀ i, 0 ≤ Q.coeff i)
+    (hR : ∀ i, (P * Q).coeff i = 0 ∨ (P * Q).coeff i = 1)
+    (hcpos : 0 < P.coeff 0) (hq0ne : Q.coeff 0 ≠ 0) :
+    (∀ i, P.coeff i = 0 ∨ P.coeff i = 1) ∧
+      (∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1) := by
+  set a : ℝ := P.coeff 2 with ha_def
+  set b : ℝ := P.coeff 1 with hb_def
+  set c : ℝ := P.coeff 0 with hc_def
+  have ha0 : 0 ≤ a := hPnn 2
+  have hb0 : 0 ≤ b := hPnn 1
+  have hcpos' : 0 < c := hcpos
+  have hq0pos : 0 < Q.coeff 0 :=
+    lt_of_le_of_ne (hQnn 0) (Ne.symm hq0ne)
+  have hPform : P = X ^ 3 + C a * X ^ 2 + C b * X + C c := by
+    simpa [a, b, c] using eq_cubic_of_monic_natDegree_three P hP hPdeg
+  have hr : ∀ k : ℕ,
+      Q.coeff k + a * Q.coeff (k + 1) + b * Q.coeff (k + 2) +
+          c * Q.coeff (k + 3) = 0 ∨
+        Q.coeff k + a * Q.coeff (k + 1) + b * Q.coeff (k + 2) +
+          c * Q.coeff (k + 3) = 1 := by
+    intro k
+    have h := hR (k + 3)
+    rw [hPform, coeff_cubic_shift] at h
+    exact h
+  have hr0 : c * Q.coeff 0 = 0 ∨ c * Q.coeff 0 = 1 := by
+    have h := hR 0
+    rwa [hPform, coeff_cubic_zero] at h
+  have hr1 : b * Q.coeff 0 + c * Q.coeff 1 = 0 ∨
+      b * Q.coeff 0 + c * Q.coeff 1 = 1 := by
+    have h := hR 1
+    rwa [hPform, coeff_cubic_one] at h
+  have hr2 : a * Q.coeff 0 + b * Q.coeff 1 + c * Q.coeff 2 = 0 ∨
+      a * Q.coeff 0 + b * Q.coeff 1 + c * Q.coeff 2 = 1 := by
+    have h := hR 2
+    rwa [hPform, coeff_cubic_two] at h
+  set m : ℕ := Q.natDegree with hm_def
+  have hqm : Q.coeff m = 1 := hQ.coeff_natDegree
+  have hzero : ∀ k, m < k → Q.coeff k = 0 := by
+    intro k hk
+    apply Polynomial.coeff_eq_zero_of_natDegree_lt
+    omega
+  rcases Nat.eq_zero_or_pos m with hm0 | hmpos
+  · have hQone : Q = 1 := by
+      ext i
+      rcases Nat.eq_zero_or_pos i with rfl | hi
+      · have h0 : Q.coeff 0 = 1 := by
+          have := hqm
+          rw [hm0] at this
+          exact this
+        simpa using h0
+      · have hlt : Q.natDegree < i := by omega
+        rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt]
+        rw [Polynomial.coeff_one, if_neg (by omega : ¬ i = 0)]
+    refine ⟨?_, ?_⟩
+    · intro i
+      have h := hR i
+      rw [hQone, mul_one] at h
+      exact h
+    · intro i
+      rw [hQone]
+      by_cases hi : i = 0
+      · subst hi; right; simp [Polynomial.coeff_one]
+      · left; rw [Polynomial.coeff_one, if_neg hi]
+  · have hcq0pos : 0 < c * Q.coeff 0 := mul_pos hcpos' hq0pos
+    have hcq0 : c * Q.coeff 0 = 1 := by
+      rcases hr0 with h | h
+      · linarith
+      · exact h
+    have hq0_le_one : Q.coeff 0 ≤ 1 := by
+      have h := hr 0
+      have ha1 : 0 ≤ a * Q.coeff 1 := mul_nonneg ha0 (hQnn 1)
+      have hb2 : 0 ≤ b * Q.coeff 2 := mul_nonneg hb0 (hQnn 2)
+      have hc3 : 0 ≤ c * Q.coeff 3 := mul_nonneg hcpos'.le (hQnn 3)
+      rcases h with h | h <;> linarith
+    have hc_le_one : c ≤ 1 := by
+      rcases Nat.lt_or_ge m 3 with hmlt | hmge
+      · have h1or2 : m = 1 ∨ m = 2 := by omega
+        rcases h1or2 with hm1 | hm2
+        · have hq1m : Q.coeff 1 = 1 := by simpa [hm1] using hqm
+          have hbin : b * Q.coeff 0 + c = 0 ∨ b * Q.coeff 0 + c = 1 := by
+            have h := hr1
+            simpa [hq1m] using h
+          rcases hbin with h | h <;> linarith [mul_nonneg hb0 (hQnn 0)]
+        · have hq2m : Q.coeff 2 = 1 := by simpa [hm2] using hqm
+          have hbin : a * Q.coeff 0 + b * Q.coeff 1 + c = 0 ∨
+              a * Q.coeff 0 + b * Q.coeff 1 + c = 1 := by
+            have h := hr2
+            simpa [hq2m] using h
+          rcases hbin with h | h <;>
+            linarith [mul_nonneg ha0 (hQnn 0), mul_nonneg hb0 (hQnn 1)]
+      · have h := hr (m - 3)
+        have hidx : (m - 3) + 3 = m := by omega
+        rw [hidx, hqm] at h
+        have hbin : Q.coeff (m - 3) + a * Q.coeff ((m - 3) + 1) +
+            b * Q.coeff ((m - 3) + 2) + c = 0 ∨
+            Q.coeff (m - 3) + a * Q.coeff ((m - 3) + 1) +
+              b * Q.coeff ((m - 3) + 2) + c = 1 := by
+          simpa using h
+        rcases hbin with h | h <;>
+          linarith [hQnn (m - 3), mul_nonneg ha0 (hQnn ((m - 3) + 1)),
+            mul_nonneg hb0 (hQnn ((m - 3) + 2))]
+    have hc_ge_one : 1 ≤ c := by
+      by_contra hnot
+      have hclt : c < 1 := lt_of_not_ge hnot
+      have hmul_lt : c * Q.coeff 0 < 1 := by
+        calc
+          c * Q.coeff 0 < 1 * Q.coeff 0 :=
+            mul_lt_mul_of_pos_right hclt hq0pos
+          _ = Q.coeff 0 := one_mul _
+          _ ≤ 1 := hq0_le_one
+      linarith
+    have hc_eq_one : c = 1 := le_antisymm hc_le_one hc_ge_one
+    have hq0_eq_one : Q.coeff 0 = 1 := by
+      rw [hc_eq_one, one_mul] at hcq0
+      exact hcq0
+    have hr3 : 1 + a * Q.coeff 1 + b * Q.coeff 2 + Q.coeff 3 = 0 ∨
+        1 + a * Q.coeff 1 + b * Q.coeff 2 + Q.coeff 3 = 1 := by
+      have h := hr 0
+      simpa [hc_eq_one, hq0_eq_one] using h
+    have ha1_nonneg : 0 ≤ a * Q.coeff 1 := mul_nonneg ha0 (hQnn 1)
+    have hb2_nonneg : 0 ≤ b * Q.coeff 2 := mul_nonneg hb0 (hQnn 2)
+    have hq3_nonneg : 0 ≤ Q.coeff 3 := hQnn 3
+    have haq1_zero : a * Q.coeff 1 = 0 := by
+      rcases hr3 with h | h <;> linarith
+    have hbq2_zero : b * Q.coeff 2 = 0 := by
+      rcases hr3 with h | h <;> linarith
+    have hq3_zero : Q.coeff 3 = 0 := by
+      rcases hr3 with h | h <;> linarith
+    have finish : (a = 0 ∨ a = 1) → (b = 0 ∨ b = 1) →
+        (∀ i, P.coeff i = 0 ∨ P.coeff i = 1) ∧
+          (∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1) := by
+      intro hab01 hbb01
+      have hP01 : ∀ i, P.coeff i = 0 ∨ P.coeff i = 1 := by
+        intro i
+        rw [hPform, hc_eq_one]
+        match i with
+        | 0 => right; simp [Polynomial.coeff_one]
+        | 1 =>
+            have hcoef : (X ^ 3 + C a * X ^ 2 + C b * X + C 1 : Polynomial ℝ).coeff 1 =
+                b := by
+              simp [Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_one]
+            rw [hcoef]
+            exact hbb01
+        | 2 =>
+            have hcoef : (X ^ 3 + C a * X ^ 2 + C b * X + C 1 : Polynomial ℝ).coeff 2 =
+                a := by
+              simp [Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_one]
+            rw [hcoef]
+            exact hab01
+        | 3 =>
+            have hcoef : (X ^ 3 + C a * X ^ 2 + C b * X + C 1 : Polynomial ℝ).coeff 3 =
+                1 := by
+              simp [Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_one]
+            right
+            exact hcoef
+        | (k + 4) =>
+            left
+            simp [Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_one]
+      have hq1_01 : Q.coeff 1 = 0 ∨ Q.coeff 1 = 1 := by
+        have h : b + Q.coeff 1 = 0 ∨ b + Q.coeff 1 = 1 := by
+          have hh := hr1
+          simpa [hc_eq_one, hq0_eq_one] using hh
+        rcases hbb01 with hb0' | hb1'
+        · simpa [hb0'] using h
+        · left
+          rw [hb1'] at h
+          rcases h with h | h <;> linarith [hQnn 1]
+      have hs_01 : a + b * Q.coeff 1 = 0 ∨ a + b * Q.coeff 1 = 1 := by
+        rcases hab01 with haz | hao
+        · rw [haz, zero_add]
+          rcases hbb01 with hbz | hbo <;> rcases hq1_01 with hqz | hqo
+          · left; rw [hbz, hqz]; norm_num
+          · left; rw [hbz, hqo]; norm_num
+          · left; rw [hbo, hqz]; norm_num
+          · right; rw [hbo, hqo]; norm_num
+        · have hq1z : Q.coeff 1 = 0 := by
+            rw [hao] at haq1_zero
+            simpa using haq1_zero
+          rw [hao, hq1z]
+          rcases hbb01 with hbz | hbo
+          · right; rw [hbz]; norm_num
+          · right; rw [hbo]; norm_num
+      have hr2' : a + b * Q.coeff 1 + Q.coeff 2 = 0 ∨
+          a + b * Q.coeff 1 + Q.coeff 2 = 1 := by
+        have hh := hr2
+        simpa [hc_eq_one, hq0_eq_one] using hh
+      have hq2_01 : Q.coeff 2 = 0 ∨ Q.coeff 2 = 1 := by
+        rcases hs_01 with hs | hs
+        · rw [hs, zero_add] at hr2'
+          exact hr2'
+        · left
+          rw [hs] at hr2'
+          rcases hr2' with h | h <;> linarith [hQnn 2]
+      have hQ01 : ∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1 := by
+        intro i
+        induction i using Nat.strong_induction_on with
+        | ind i ih =>
+            match i with
+            | 0 => right; exact hq0_eq_one
+            | 1 => exact hq1_01
+            | 2 => exact hq2_01
+            | (k + 3) =>
+                have hrec : Q.coeff k + a * Q.coeff (k + 1) +
+                    b * Q.coeff (k + 2) + Q.coeff (k + 3) = 0 ∨
+                    Q.coeff k + a * Q.coeff (k + 1) +
+                      b * Q.coeff (k + 2) + Q.coeff (k + 3) = 1 := by
+                  have hh := hr k
+                  simpa [hc_eq_one] using hh
+                have hk : Q.coeff k = 0 ∨ Q.coeff k = 1 := ih k (by omega)
+                have hk1 : Q.coeff (k + 1) = 0 ∨ Q.coeff (k + 1) = 1 :=
+                  ih (k + 1) (by omega)
+                have hk2 : Q.coeff (k + 2) = 0 ∨ Q.coeff (k + 2) = 1 :=
+                  ih (k + 2) (by omega)
+                have hak1 : a * Q.coeff (k + 1) = 0 ∨
+                    a * Q.coeff (k + 1) = 1 := mul_binary hab01 hk1
+                have hbk2 : b * Q.coeff (k + 2) = 0 ∨
+                    b * Q.coeff (k + 2) = 1 := mul_binary hbb01 hk2
+                exact add_three_binary hk hak1 hbk2 (hQnn (k + 3)) hrec
+      exact ⟨hP01, hQ01⟩
+    by_cases hm_small : m < 3
+    · have h1or2 : m = 1 ∨ m = 2 := by omega
+      rcases h1or2 with hm1 | hm2
+      · have hq1m : Q.coeff 1 = 1 := by simpa [hm1] using hqm
+        have hab01 : a = 0 ∨ a = 1 := by
+          left
+          have h := haq1_zero
+          rw [hq1m, mul_one] at h
+          exact h
+        have hbb01 : b = 0 ∨ b = 1 := by
+          left
+          have hbin : b + 1 = 0 ∨ b + 1 = 1 := by
+            have h := hr1
+            simpa [hq0_eq_one, hq1m, hc_eq_one] using h
+          rcases hbin with h | h <;> linarith [hb0]
+        exact finish hab01 hbb01
+      · have hq2m : Q.coeff 2 = 1 := by simpa [hm2] using hqm
+        have hb_zero : b = 0 := by
+          have h := hbq2_zero
+          rw [hq2m] at h
+          simpa using h
+        have hbb01 : b = 0 ∨ b = 1 := Or.inl hb_zero
+        have hab01 : a = 0 ∨ a = 1 := by
+          left
+          have hbin : a + 1 = 0 ∨ a + 1 = 1 := by
+            have h := hr2
+            simpa [hq0_eq_one, hq2m, hc_eq_one, hb_zero] using h
+          rcases hbin with h | h <;> linarith [ha0]
+        exact finish hab01 hbb01
+    · have hm3 : 3 ≤ m := by omega
+      have hA_bin : Q.coeff (m - 3) + a * Q.coeff ((m - 3) + 1) +
+          b * Q.coeff ((m - 3) + 2) + 1 = 0 ∨
+          Q.coeff (m - 3) + a * Q.coeff ((m - 3) + 1) +
+            b * Q.coeff ((m - 3) + 2) + 1 = 1 := by
+        have h := hr (m - 3)
+        have hidx : (m - 3) + 3 = m := by omega
+        rw [hidx, hqm, hc_eq_one] at h
+        simpa using h
+      have ha0n : 0 ≤ Q.coeff (m - 3) := hQnn (m - 3)
+      have hb0n : 0 ≤ a * Q.coeff ((m - 3) + 1) :=
+        mul_nonneg ha0 (hQnn ((m - 3) + 1))
+      have hc0n : 0 ≤ b * Q.coeff ((m - 3) + 2) :=
+        mul_nonneg hb0 (hQnn ((m - 3) + 2))
+      have hA_sum : Q.coeff (m - 3) + a * Q.coeff ((m - 3) + 1) +
+          b * Q.coeff ((m - 3) + 2) = 0 := by
+        rcases hA_bin with h | h <;> linarith
+      have hqm3_zero : Q.coeff (m - 3) = 0 := by linarith
+      have ham2_zero : a * Q.coeff ((m - 3) + 1) = 0 := by linarith
+      have hbm1_zero : b * Q.coeff ((m - 3) + 2) = 0 := by linarith
+      have ham2_zero' : a * Q.coeff (m - 2) = 0 := by
+        have hidx : (m - 3) + 1 = m - 2 := by omega
+        rwa [hidx] at ham2_zero
+      have hbm1_zero' : b * Q.coeff (m - 1) = 0 := by
+        have hidx : (m - 3) + 2 = m - 1 := by omega
+        rwa [hidx] at hbm1_zero
+      have hBbin : Q.coeff (m - 2) + a * Q.coeff (m - 1) + b = 0 ∨
+          Q.coeff (m - 2) + a * Q.coeff (m - 1) + b = 1 := by
+        have h := hr (m - 2)
+        have h3 : (m - 2) + 3 = m + 1 := by omega
+        have h1 : (m - 2) + 1 = m - 1 := by omega
+        have h2 : (m - 2) + 2 = m := by omega
+        have hz : Q.coeff (m + 1) = 0 := hzero (m + 1) (by omega)
+        rw [h3, h1, h2, hqm, hc_eq_one, hz] at h
+        simpa using h
+      have hCbin : Q.coeff (m - 1) + a = 0 ∨ Q.coeff (m - 1) + a = 1 := by
+        have h := hr (m - 1)
+        have h3 : (m - 1) + 3 = m + 2 := by omega
+        have h1 : (m - 1) + 1 = m := by omega
+        have h2 : (m - 1) + 2 = m + 1 := by omega
+        have hz1 : Q.coeff (m + 1) = 0 := hzero (m + 1) (by omega)
+        have hz2 : Q.coeff (m + 2) = 0 := hzero (m + 2) (by omega)
+        rw [h3, h1, h2, hqm, hc_eq_one, hz1, hz2] at h
+        simpa using h
+      have hbb01 : b = 0 ∨ b = 1 := by
+        by_cases hb_zero : b = 0
+        · left; exact hb_zero
+        · right
+          have hbpos : 0 < b := lt_of_le_of_ne hb0 (Ne.symm hb_zero)
+          by_cases ha_zero : a = 0
+          · have hbin1 : b + Q.coeff 1 = 0 ∨ b + Q.coeff 1 = 1 := by
+              have h := hr1
+              simpa [hq0_eq_one, hc_eq_one] using h
+            have hq1eq : Q.coeff 1 = 1 - b := by
+              rcases hbin1 with h | h
+              · linarith [hQnn 1, hbpos]
+              · linarith
+            have hq2zero : Q.coeff 2 = 0 :=
+              (mul_eq_zero.mp hbq2_zero).resolve_left hb_zero
+            have hbin2 : b * Q.coeff 1 + Q.coeff 2 = 0 ∨
+                b * Q.coeff 1 + Q.coeff 2 = 1 := by
+              have h := hr2
+              simpa [ha_zero, hq0_eq_one, hc_eq_one] using h
+            rw [hq1eq, hq2zero, add_zero] at hbin2
+            have hb_le1 : b ≤ 1 := by
+              rcases hBbin with h | h <;>
+                linarith [hQnn (m - 2), mul_nonneg ha0 (hQnn (m - 1))]
+            by_contra hbne1
+            have hblt : b < 1 := lt_of_le_of_ne hb_le1 hbne1
+            have hpos : 0 < b * (1 - b) := mul_pos hbpos (by linarith)
+            have hlt1 : b * (1 - b) < 1 := by nlinarith [sq_nonneg b]
+            rcases hbin2 with h | h <;> linarith
+          · have hqm2zero : Q.coeff (m - 2) = 0 :=
+              (mul_eq_zero.mp ham2_zero').resolve_left ha_zero
+            have hqm1zero : Q.coeff (m - 1) = 0 :=
+              (mul_eq_zero.mp hbm1_zero').resolve_left hb_zero
+            have hB' : b = 0 ∨ b = 1 := by
+              rw [hqm2zero, hqm1zero] at hBbin
+              simpa using hBbin
+            rcases hB' with h | h
+            · linarith [hbpos, h]
+            · exact h
+      have hab01 : a = 0 ∨ a = 1 := by
+        by_cases ha_zero : a = 0
+        · left; exact ha_zero
+        · right
+          have hapos : 0 < a := lt_of_le_of_ne ha0 (Ne.symm ha_zero)
+          rcases hbb01 with hbzero | hbone
+          · have hqm2zero : Q.coeff (m - 2) = 0 :=
+              (mul_eq_zero.mp ham2_zero').resolve_left ha_zero
+            have hprod : a * Q.coeff (m - 1) = 0 ∨
+                a * Q.coeff (m - 1) = 1 := by
+              have h := hBbin
+              rw [hbzero, hqm2zero, zero_add] at h
+              simpa using h
+            rcases hprod with hp | hp
+            · have hqm1zero : Q.coeff (m - 1) = 0 :=
+                (mul_eq_zero.mp hp).resolve_left ha_zero
+              rw [hqm1zero, zero_add] at hCbin
+              rcases hCbin with h | h
+              · linarith [hapos]
+              · exact h
+            · rcases hCbin with hs | hs
+              · nlinarith [hQnn (m - 1), hapos]
+              · exfalso
+                nlinarith [sq_nonneg (a - Q.coeff (m - 1))]
+          · have hqm1zero : Q.coeff (m - 1) = 0 := by
+              have h := hbm1_zero'
+              rw [hbone] at h
+              simpa using h
+            rw [hqm1zero, zero_add] at hCbin
+            rcases hCbin with h | h
+            · linarith [hapos]
+            · exact h
+      exact finish hab01 hbb01
+
+/-- The cubic monic case of the unfair 0-1 polynomial conjecture. -/
+theorem binaryMonic_deg_three
+    (P Q : Polynomial ℝ) (hP : P.Monic) (hQ : Q.Monic)
+    (hPdeg : P.natDegree = 3)
+    (hPnn : ∀ i, 0 ≤ P.coeff i) (hQnn : ∀ i, 0 ≤ Q.coeff i)
+    (hR : ∀ i, (P * Q).coeff i = 0 ∨ (P * Q).coeff i = 1) :
+    (∀ i, P.coeff i = 0 ∨ P.coeff i = 1) ∧
+      (∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1) := by
+  set a : ℝ := P.coeff 2 with ha_def
+  set b : ℝ := P.coeff 1 with hb_def
+  set c : ℝ := P.coeff 0 with hc_def
+  have hc_nonneg : 0 ≤ c := hPnn 0
+  have hPform : P = X ^ 3 + C a * X ^ 2 + C b * X + C c := by
+    simpa [a, b, c] using eq_cubic_of_monic_natDegree_three P hP hPdeg
+  by_cases hc0 : c = 0
+  · set S : Polynomial ℝ := X ^ 2 + C a * X + C b with hS_def
+    have hPfac : P = X * S := by
+      rw [hPform, hc0]
+      simp [S]
+      ring
+    have hSX : (S * X).Monic := by
+      rw [mul_comm, ← hPfac]
+      exact hP
+    have hSmonic : S.Monic := monic_X.of_mul_monic_right hSX
+    have hSdeg : S.natDegree = 2 := by
+      have hq := Polynomial.natDegree_quadratic (a := (1 : ℝ)) (b := a) (c := b) one_ne_zero
+      simpa [S] using hq
+    have hR' : ∀ i, (S * Q).coeff i = 0 ∨ (S * Q).coeff i = 1 := by
+      intro i
+      have h := hR (i + 1)
+      have hprod : P * Q = X * (S * Q) := by
+        rw [hPfac]
+        ring
+      have hcoeff : (P * Q).coeff (i + 1) = (S * Q).coeff i := by
+        rw [hprod, Polynomial.coeff_X_mul]
+      rw [hcoeff] at h
+      exact h
+    have hSnn : ∀ i, 0 ≤ S.coeff i := by
+      intro i
+      have hcoef : P.coeff (i + 1) = S.coeff i := by
+        rw [hPfac, Polynomial.coeff_X_mul]
+      rw [← hcoef]
+      exact hPnn (i + 1)
+    have hres := binaryMonic_deg_two S Q hSmonic hQ hSdeg hSnn hQnn hR'
+    rcases hres with ⟨hS01, hQ01⟩
+    have hP01 : ∀ i, P.coeff i = 0 ∨ P.coeff i = 1 := by
+      intro i
+      rcases Nat.eq_zero_or_pos i with hi0 | hipos
+      · subst hi0
+        left
+        rw [hPfac]
+        simp
+      · obtain ⟨j, rfl⟩ :=
+          Nat.exists_eq_succ_of_ne_zero (by omega : i ≠ 0)
+        rw [hPfac, Polynomial.coeff_X_mul]
+        exact hS01 j
+    exact ⟨hP01, hQ01⟩
+  · have hcpos : 0 < c := lt_of_le_of_ne hc_nonneg (Ne.symm hc0)
+    by_cases hq0 : Q.coeff 0 = 0
+    · have hex : ∃ j, Q.coeff j ≠ 0 :=
+        ⟨Q.natDegree, by rw [hQ.coeff_natDegree]; norm_num⟩
+      let t := Nat.find hex
+      have hqt_ne : Q.coeff t ≠ 0 := Nat.find_spec hex
+      have hq_below : ∀ i < t, Q.coeff i = 0 := by
+        intro i hi
+        by_contra hne
+        exact Nat.find_min hex hi hne
+      have htpos : 0 < t := by
+        by_contra hnot
+        have ht0 : t = 0 := by omega
+        apply hqt_ne
+        rw [ht0]
+        exact hq0
+      let Q1 : Polynomial ℝ := divX^[t] Q
+      have iterate_coeff : ∀ (r k : ℕ),
+          (divX^[r] Q).coeff k = Q.coeff (k + r) := by
+        intro r
+        induction r with
+        | zero =>
+            intro k
+            simp
+        | succ r ih =>
+            intro k
+            rw [Function.iterate_succ_apply', Polynomial.coeff_divX, ih (k + 1)]
+            congr 1
+            omega
+      have hQ1coeff : ∀ k, Q1.coeff k = Q.coeff (k + t) := by
+        intro k
+        exact iterate_coeff t k
+      have hQ1q0 : Q1.coeff 0 ≠ 0 := by
+        rw [hQ1coeff 0]
+        simpa using hqt_ne
+      have hQfactor : Q = X ^ t * Q1 := by
+        ext i
+        by_cases hi : i < t
+        · rw [Polynomial.coeff_X_pow_mul']
+          rw [if_neg (by omega : ¬ t ≤ i)]
+          exact hq_below i hi
+        · have hge : t ≤ i := by omega
+          obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hge
+          rw [hd, Nat.add_comm t d, Polynomial.coeff_X_pow_mul, hQ1coeff d]
+      have hQ1monic : Q1.Monic := by
+        have hmul : (X ^ t * Q1).Monic := by
+          rw [← hQfactor]
+          exact hQ
+        exact (monic_X_pow t).of_mul_monic_left hmul
+      have hR1 : ∀ i, (P * Q1).coeff i = 0 ∨ (P * Q1).coeff i = 1 := by
+        intro i
+        have h := hR (i + t)
+        have hprod : P * Q = X ^ t * (P * Q1) := by
+          rw [hQfactor]
+          ring
+        have hcoeff : (P * Q).coeff (i + t) = (P * Q1).coeff i := by
+          rw [hprod, Polynomial.coeff_X_pow_mul]
+        rw [hcoeff] at h
+        exact h
+      have hQ1nn : ∀ i, 0 ≤ Q1.coeff i := by
+        intro i
+        rw [hQ1coeff i]
+        exact hQnn (i + t)
+      have hcposP : 0 < P.coeff 0 := hcpos
+      have hres := binaryMonic_deg_three_normalized P Q1 hP hQ1monic hPdeg
+        hPnn hQ1nn hR1 hcposP hQ1q0
+      rcases hres with ⟨hP01, hQ101⟩
+      have hQ01 : ∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1 := by
+        intro i
+        by_cases hi : i < t
+        · left
+          exact hq_below i hi
+        · have hge : t ≤ i := by omega
+          obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hge
+          rw [hd]
+          have htemp : Q.coeff (t + d) = Q1.coeff d := by
+            rw [hQfactor, Nat.add_comm t d, Polynomial.coeff_X_pow_mul]
+          rw [htemp]
+          exact hQ101 d
+      exact ⟨hP01, hQ01⟩
+    · exact binaryMonic_deg_three_normalized P Q hP hQ hPdeg hPnn hQnn hR
+        hcpos hq0
+
+/-- The monic case with `P.natDegree ≤ 3`. -/
+theorem binaryMonic_deg_le_three
+    (P Q : Polynomial ℝ) (hP : P.Monic) (hQ : Q.Monic)
+    (hPdeg : P.natDegree ≤ 3)
+    (hPnn : ∀ i, 0 ≤ P.coeff i) (hQnn : ∀ i, 0 ≤ Q.coeff i)
+    (hR : ∀ i, (P * Q).coeff i = 0 ∨ (P * Q).coeff i = 1) :
+    (∀ i, P.coeff i = 0 ∨ P.coeff i = 1) ∧
+      (∀ i, Q.coeff i = 0 ∨ Q.coeff i = 1) := by
+  rcases Nat.lt_or_ge P.natDegree 3 with hlt3 | hge3
+  · exact binaryMonic_deg_le_two P Q hP hQ (by omega) hPnn hQnn hR
+  · have hdeg3 : P.natDegree = 3 := by omega
+    exact binaryMonic_deg_three P Q hP hQ hdeg3 hPnn hQnn hR
+
+end PaperScan
+
+#print axioms PaperScan.binaryMonic_deg_two
+#print axioms PaperScan.binaryMonic_deg_le_two
+#print axioms PaperScan.binaryMonic_deg_three
+#print axioms PaperScan.binaryMonic_deg_le_three

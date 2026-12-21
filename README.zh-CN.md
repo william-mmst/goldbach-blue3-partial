@@ -154,3 +154,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.23 增补（2026-12-22）
 - `GbWork/TriRemMx8.lean`（EXIT=0，零 sorry）：mx8 的 lag 公式归约与下界 `3m ≤ Q25 (2m) w`。
+
+
+## v0.1.24 增补（2026-12-22）
+- `GbWork/YoungRefCorner.lean`（EXIT=0，零 sorry）：`YoungRef.tight_corner_forces` 紧角强制/禁止边的互补松弛机制。

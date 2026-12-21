@@ -167,3 +167,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.23 additions (2026-12-22)
 - `GbWork/TriRemMx8.lean` (EXIT=0, zero sorry): lag-formula reduction and lower bound `Q25_lower : 3m ≤ Q25 (2m) w` for the triangle-log-saving mx8 task.
+
+
+## v0.1.24 additions (2026-12-22)
+- `GbWork/YoungRefCorner.lean` (EXIT=0, zero sorry): `YoungRef.tight_corner_forces` — complementary-slackness force/prohibit mechanism for tight corners (any k-matching saturating the prefix cut must contain all southeast-corner edges and avoid the northwest rectangle).

@@ -202,3 +202,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.35 增补（2026-12-22）
 - `GbWork/PaperScanBinaryMonic11.lean`（8419 行，EXIT=0，零 sorry）：排除 deg7 幸存形状 k=3 与 k=4（no_binary_shape_k3/k4）。8 个中排掉 2 个，剩 6 个及端对角线分类未完成。
+
+
+## v0.1.36 增补（2026-12-22）
+- `GbWork/PaperScanBinaryMonic12.lean`（8723 行，EXIT=0，零 sorry）：又排除 2 个 deg7 幸存形状（c3 及对偶 c2）。剩 4 个。

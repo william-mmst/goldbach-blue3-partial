@@ -215,3 +215,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.35 additions (2026-12-22)
 - `GbWork/PaperScanBinaryMonic11.lean` (8419 lines, EXIT=0, zero sorry, namespace PaperScanDeg7C): excludes surviving deg-7 shapes k=3 and k=4 — `no_binary_shape_k3`, `no_binary_shape_k4` (via polynomial reversal), with branch lemmas k3_high, k3_no_q2_one, ..., k3_tail_zero. 2 of 8 shapes eliminated; remaining 6 and the end-diagonal classification are open.
+
+
+## v0.1.36 additions (2026-12-22)
+- `GbWork/PaperScanBinaryMonic12.lean` (8723 lines, EXIT=0, zero sorry, namespace PaperScanDeg7D): excludes two more deg-7 surviving shapes — `no_binary_shape_c3` (1 + tX^3 + X^5 + X^7) and `no_binary_shape_c2` (1 + X^2 + tX^4 + X^7, by reversal). 4 of 8 shapes remain.

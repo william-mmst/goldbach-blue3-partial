@@ -146,3 +146,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.21 增补（2026-12-22）
 - `GbWork/Jx06.lean`、`Jx08.lean`（EXIT=0，零 sorry）：triangle-log-saving je/jx 任务的归约引理。
+
+
+## v0.1.22 增补（2026-12-22）
+- `GbWork/Fb01/02/04/10/13.lean`（EXIT=0，零 sorry）：triangle-log-saving fb 批的有限代数引理。

@@ -159,3 +159,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.21 additions (2026-12-22)
 - `GbWork/Jx06.lean`, `Jx08.lean` (EXIT=0, zero sorry): reduction lemmas for triangle-log-saving je/jx tasks — `recovers_of_subset`, `robust_erase_recover`, `sum_partition_sign`, `partition_relation`; `stable_of_lower`, `not_reg_no_stable` and the signed/sq/good/Reg/Lower definitions.
+
+
+## v0.1.22 additions (2026-12-22)
+- `GbWork/Fb01.lean`, `Fb02.lean`, `Fb04.lean`, `Fb10.lean`, `Fb13.lean` (EXIT=0, zero sorry): finite algebraic lemmas from the triangle-log-saving fb01–fb18 batch (rough-number window decomposition, weighted chi-square identities, determinant-rate identities, gamma/delta equivalences, quantile crossing).

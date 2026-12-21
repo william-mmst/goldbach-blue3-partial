@@ -131,3 +131,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.14 additions (2026-12-21)
 - `GbWork/Gn19Corollaries.lean` (889 lines, EXIT=0, zero sorry): finite corollaries of the gn19 study — first-moment identity `sum_reprCount_eq_card_mul_card`; L1 quantitative Cauchy–Schwarz bounds; abstract second-moment criterion (`L6_abstract_second_moment`, `theoremB_second_moment_criterion`, `theoremB_exists_good`); square-index prime gaps `L4_squareIndexPrime_gap`, telescoping sums and `L4_nth_prime_squareIndex_lower_bound` (2m²+4m+1 ≤ p_{(m+1)²}).
+
+
+## v0.1.15 additions (2026-12-21)
+- `GbWork/TriangleJ05.lean` (EXIT=0, zero sorry): `TriangleJ05.recovers_iff_criterion`, `robust_iff_erasure_criterion`, `recovers_id_iff_criterion` — algebraic recovery criterion from the triangle-log-saving j05 attack (the platform task itself was proved by cyrofan at 22:28:59).

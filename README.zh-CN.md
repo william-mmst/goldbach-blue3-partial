@@ -118,3 +118,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.14 增补（2026-12-21）
 - `GbWork/Gn19Corollaries.lean`（889 行，EXIT=0，零 sorry）：gn19 条件研究的有限推论——一阶矩恒等式、L1 定量 Cauchy–Schwarz 界、抽象二阶矩判据（L6 / 定理 B 常数形式）、平方指标素数间隙与望远镜求和下界 `2m²+4m+1 ≤ p_{(m+1)²}`。
+
+
+## v0.1.15 增补（2026-12-21）
+- `GbWork/TriangleJ05.lean`（EXIT=0，零 sorry）：`recovers_iff_criterion` 等三条代数恢复判据（triangle-log-saving j05 攻击产物；该平台题 22:28:59 已被 cyrofan 证出）。

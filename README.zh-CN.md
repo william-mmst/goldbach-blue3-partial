@@ -190,3 +190,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.32 增补（2026-12-22）
 - `GbWork/PaperScanBinaryMonic8.lean`（EXIT=0，零 sorry）：无条件 deg=6 情形 `binaryMonic_deg_six`（关键引理 sextic_end_diagonals）。
+
+
+## v0.1.33 增补（2026-12-22）
+- `GbWork/PaperScanBinaryMonic9.lean`（6750 行，EXIT=0，零 sorry）：deg=7 部分结果（P 已二值时 Q 二值；septic_binary_cofactor）。无条件 deg7 未证。

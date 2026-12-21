@@ -207,3 +207,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.33 additions (2026-12-22)
 - `GbWork/PaperScanBinaryMonic9.lean` (6750 lines, EXIT=0, zero sorry, namespace PaperScanDeg7): degree-7 PARTIAL results — `binaryMonic_deg_seven_of_binary_normalized`, `binaryMonic_deg_seven_of_binary` (assuming P is already binary), and `septic_binary_cofactor`. Unconditional deg 7 not yet proved (8 surviving end-diagonal patterns).
+
+
+## v0.1.34 additions (2026-12-22)
+- `GbWork/PaperScanBinaryMonic10.lean` (6852 lines, EXIT=0, zero sorry): adds `PaperScanDeg7.no_binary_shape_k1` (elimination template for P = X^7 + t X + 1) on top of the deg-7 partial file. Unconditional deg 7 still open (8 surviving shapes).

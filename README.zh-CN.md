@@ -194,3 +194,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.33 增补（2026-12-22）
 - `GbWork/PaperScanBinaryMonic9.lean`（6750 行，EXIT=0，零 sorry）：deg=7 部分结果（P 已二值时 Q 二值；septic_binary_cofactor）。无条件 deg7 未证。
+
+
+## v0.1.34 增补（2026-12-22）
+- `GbWork/PaperScanBinaryMonic10.lean`（6852 行，EXIT=0，零 sorry）：新增 `no_binary_shape_k1` 消去样板定理；无条件 deg7 仍 open。

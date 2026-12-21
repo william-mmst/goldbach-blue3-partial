@@ -114,3 +114,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.13 增补（2026-12-21）
 - `GbWork/Gn19Lemmas.lean`（EXIT=0，零 sorry）：gn19 条件性研究的引理 L1/L2/L3/L4/L6/L7（Cauchy–Schwarz、加性能量恒等式、Chebyshev 支持界、间隙下界 `2(2j+1) ≤ p_{(j+1)²}−p_{j²}`、抽象二阶矩判据、加权差能量恒等式）。
+
+
+## v0.1.14 增补（2026-12-21）
+- `GbWork/Gn19Corollaries.lean`（889 行，EXIT=0，零 sorry）：gn19 条件研究的有限推论——一阶矩恒等式、L1 定量 Cauchy–Schwarz 界、抽象二阶矩判据（L6 / 定理 B 常数形式）、平方指标素数间隙与望远镜求和下界 `2m²+4m+1 ≤ p_{(m+1)²}`。

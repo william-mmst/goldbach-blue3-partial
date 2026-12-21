@@ -127,3 +127,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.13 additions (2026-12-21)
 - `GbWork/Gn19Lemmas.lean` (EXIT=0, zero sorry): lemmas for the gn19 conditional study — `L1_support_mul_second_moment_ge` (Cauchy–Schwarz), `L2_addEnergy_eq_difference_sum` / `L2_second_moment_eq_difference_sum` (additive energy), `L3_chebyshev_support_bound`, `L4_squareIndexPrime_gap` (`2*(2j+1) ≤ p_{(j+1)^2} − p_{j^2}` for j≥2), `L6_abstract_second_moment`, and L7 weighted difference-energy identities.
+
+
+## v0.1.14 additions (2026-12-21)
+- `GbWork/Gn19Corollaries.lean` (889 lines, EXIT=0, zero sorry): finite corollaries of the gn19 study — first-moment identity `sum_reprCount_eq_card_mul_card`; L1 quantitative Cauchy–Schwarz bounds; abstract second-moment criterion (`L6_abstract_second_moment`, `theoremB_second_moment_criterion`, `theoremB_exists_good`); square-index prime gaps `L4_squareIndexPrime_gap`, telescoping sums and `L4_nth_prime_squareIndex_lower_bound` (2m²+4m+1 ≤ p_{(m+1)²}).

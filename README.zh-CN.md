@@ -182,3 +182,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.30 增补（2026-12-22）
 - `GbWork/PaperScanBinaryMonic6.lean`（4046 行，EXIT=0，零 sorry）：无条件 deg≤5 情形（binaryMonic_deg_five、binaryMonic_deg_le_five）。
+
+
+## v0.1.31 增补（2026-12-22）
+- `GbWork/PaperScanBinaryMonic7.lean`（694 行，EXIT=0，零 sorry）：deg=6 情形结构阶段成果（二值因子、低端/倒数例外排除等）。

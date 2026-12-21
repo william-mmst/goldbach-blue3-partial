@@ -130,3 +130,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.17 增补（2026-12-21）
 - `GbWork/TriangleJ10.lean`、`GbWork/TriangleJ11.lean`（EXIT=0，零 sorry）：triangle-log-saving j07–j11 的有限线性代数引理（hit/singular 秩恒等式、核维 1、纤维大小 2 等）。
+
+
+## v0.1.18 增补（2026-12-22）
+- `GbWork/Oddtwin.lean`（700 行，EXIT=0，零 sorry）：twin-primes oddtwin 题的边界情形（k=0 与 deg H=0 完整，C=1）。

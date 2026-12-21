@@ -143,3 +143,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.17 additions (2026-12-21)
 - `GbWork/TriangleJ10.lean`, `GbWork/TriangleJ11.lean` (EXIT=0, zero sorry): finite linear-algebra lemmas from the triangle-log-saving j07–j11 attack (rank identities under hit/singular branches; kernel dimension 1, unique target, fibres of size 2 `{a, a+w}`, minimal-weight fibre).
+
+
+## v0.1.18 additions (2026-12-22)
+- `GbWork/Oddtwin.lean` (700 lines, EXIT=0, zero sorry): boundary cases for the twin-primes oddtwin tasks — `cusp_infinity_shell_k0` (k=0 case, C=1), `cusp_finite_hermite_deg_zero` (deg H = 0 case, C=1), with matrix identities `N_W0_right_eq`, `N_diag_left_eq`.

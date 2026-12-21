@@ -138,3 +138,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.19 增补（2026-12-22）
 - `GbWork/NewDeskCayleyWitness.lean`（EXIT=0，零 sorry）：F₃³ 上 27 点 10-正则 Cayley 图的 5 条 Hamilton 圈显式分解见证（decide 核验）；`GbWork/NewDeskCores.lean`：新 desk 任务审计定义 + 4 条小引理。
+
+
+## v0.1.20 增补（2026-12-22）
+- `GbWork/TriSmall*.lean`（EXIT=0，零 sorry）：triangle-log-saving 小批量攻击的有限和/能量归约引理、jt06/07 边唯一性、Euler 常数正极限存在性。

@@ -151,3 +151,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.19 additions (2026-12-22)
 - `GbWork/NewDeskCayleyWitness.lean` (EXIT=0, zero sorry): explicit witness `f33_k5_hamilton_decomposition` — F_3^3 (27 vertices, 10-regular Cayley graph) decomposed into 5 Hamiltonian cycles (checked by decide); `GbWork/NewDeskCores.lean` (EXIT=0, zero sorry): audit definitions and 4 small lemmas for the new-desk tasks.
+
+
+## v0.1.20 additions (2026-12-22)
+- `GbWork/TriSmallLayers.lean`, `TriSmallEdges.lean`, `TriSmallProduct.lean` (EXIT=0, zero sorry): finite-sum/energy reduction lemmas, edge uniqueness for jt06/07, and existence of a positive limit for the Euler product C = prod (1-2^-j) — from the triangle-log-saving small-batch attack.

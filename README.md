@@ -163,3 +163,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.22 additions (2026-12-22)
 - `GbWork/Fb01.lean`, `Fb02.lean`, `Fb04.lean`, `Fb10.lean`, `Fb13.lean` (EXIT=0, zero sorry): finite algebraic lemmas from the triangle-log-saving fb01–fb18 batch (rough-number window decomposition, weighted chi-square identities, determinant-rate identities, gamma/delta equivalences, quantile crossing).
+
+
+## v0.1.23 additions (2026-12-22)
+- `GbWork/TriRemMx8.lean` (EXIT=0, zero sorry): lag-formula reduction and lower bound `Q25_lower : 3m ≤ Q25 (2m) w` for the triangle-log-saving mx8 task.

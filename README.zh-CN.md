@@ -150,3 +150,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.22 增补（2026-12-22）
 - `GbWork/Fb01/02/04/10/13.lean`（EXIT=0，零 sorry）：triangle-log-saving fb 批的有限代数引理。
+
+
+## v0.1.23 增补（2026-12-22）
+- `GbWork/TriRemMx8.lean`（EXIT=0，零 sorry）：mx8 的 lag 公式归约与下界 `3m ≤ Q25 (2m) w`。

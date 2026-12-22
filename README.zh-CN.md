@@ -206,3 +206,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.36 增补（2026-12-22）
 - `GbWork/PaperScanBinaryMonic12.lean`（8723 行，EXIT=0，零 sorry）：又排除 2 个 deg7 幸存形状（c3 及对偶 c2）。剩 4 个。
+
+
+## v0.1.37 增补（2026-12-22）
+- `GbWork/JrAttempt.lean`（11.9 KB，EXIT=0，零 sorry）：triangle-log-saving jr 批的通用恢复判据（robust_iff_two_good 等）。

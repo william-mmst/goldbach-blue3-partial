@@ -231,3 +231,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.39 additions (2026-12-23)
 - `GbWork/PaperScanBinaryMonic13.lean` (1292 lines, 178 KB, EXIT=0, zero sorry, namespace PaperScanDeg7G): excludes the two-parameter deg-7 surviving shapes — `no_binary_shape_35` (1 + tX^3 + sX^5 + X^7) and `no_binary_shape_24` (1 + tX^2 + sX^4 + X^7, by reversal), via two-dimensional Bernstein certificates. Now 7 of 8 shapes excluded; k=2/k=5 pair remains.
+
+
+## v0.1.40 additions (2026-12-23)
+- `GbWork/PaperScanBinaryMonic14.lean` (2751 lines, 282 KB, EXIT=0, zero sorry, namespace PaperScanDeg7H): partial exclusion of the k=5 deg-7 shape — `no_binary_shape_k5_high` (1/2 < t < 1) and `no_binary_shape_k5_mid` (1/5 < t < 1/4). Remaining t in (0,1/5] ∪ [1/4,1/2].

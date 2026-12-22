@@ -223,3 +223,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.37 additions (2026-12-22)
 - `GbWork/JrAttempt.lean` (11.9 KB, EXIT=0, zero sorry): general recovery criterion for the triangle-log-saving jr batch — `recovers_iff_criterion`, `robust_iff_two_good` (erasure-robust iff every admissible pair (d,m) is detected by at least two cuts), `robust_mono`.
+
+
+## v0.1.38 additions (2026-12-22)
+- `GbWork/Stong.lean` (8.7 KB, EXIT=0, zero sorry): infrastructure lemmas for the Stong Cartesian-product Hamilton-decomposition task — `edgeNcard_of_hamDecomp`, `three_le_card_of_hamDecomp`, `two_mul_add_one_le_card_of_hamDecomp`, `ceil_bound_of_three_le`, `fourth_of_three_le`, `hasHamiltonDecomp_of_iso`, `boxProdCongr` (main theorem not proved).

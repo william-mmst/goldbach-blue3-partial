@@ -210,3 +210,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.37 增补（2026-12-22）
 - `GbWork/JrAttempt.lean`（11.9 KB，EXIT=0，零 sorry）：triangle-log-saving jr 批的通用恢复判据（robust_iff_two_good 等）。
+
+
+## v0.1.38 增补（2026-12-22）
+- `GbWork/Stong.lean`（8.7 KB，EXIT=0，零 sorry）：Stong 笛卡尔积 Hamilton 分解题的基础设施引理（主定理未证）。

@@ -214,3 +214,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.38 增补（2026-12-22）
 - `GbWork/Stong.lean`（8.7 KB，EXIT=0，零 sorry）：Stong 笛卡尔积 Hamilton 分解题的基础设施引理（主定理未证）。
+
+
+## v0.1.39 增补（2026-12-23）
+- `GbWork/PaperScanBinaryMonic13.lean`（1292 行 / 178 KB，EXIT=0，零 sorry）：排除 deg7 两参数幸存形状 {3,5} 及其对偶 {2,4}（Bernstein 证书）。8 个中已排 7 个。

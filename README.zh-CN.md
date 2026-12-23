@@ -238,3 +238,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.44 增补（2026-12-23）
 - `GbWork/PaperScanBinaryMonic20.lean`（21 KB，EXIT=0，零 sorry）：deg7 拼装层（Deg7Inputs、normalized_weld、binaryMonic_deg_seven (h : Deg7Inputs)）；物理链接（oleans）待做。
+
+
+## v0.1.45 增补（2026-12-23）
+- **deg=7 无条件完成**：`GbWork/PaperScanBinaryMonic21.lean`（+ 拆分辅助模块 17RP1a/b/c）把各自机检的组件实例化为 `Deg7Inputs`，得到无条件 `binaryMonic_deg_seven_unconditional`（首一非负系数 P,Q，P.natDegree=7，PQ 系数∈{0,1} ⟹ P,Q 系数∈{0,1}）。EXIT=0，公理仅 propext/choice/Quot.sound，零 sorry。至此 deg≤7 全部无条件机检；一般情形仍 open。

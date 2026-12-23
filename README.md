@@ -251,3 +251,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.44 additions (2026-12-23)
 - `GbWork/PaperScanBinaryMonic20.lean` (21 KB, EXIT=0, zero sorry, namespace PaperScanDeg7Weld): assembly layer for degree 7 — `pos_normalize`, `structure Deg7Inputs` (bundles the exact statements of the classification and all shape exclusions), `normalized_weld` and `binaryMonic_deg_seven (h : Deg7Inputs)`. Physical linking of the verified components (olean import) remains.
+
+
+## v0.1.45 additions (2026-12-23)
+- **DEGREE-7 UNCONDITIONAL COMPLETED**: `GbWork/PaperScanBinaryMonic21.lean` (with split helper modules `PaperScanBinaryMonic17RP1a/b/c.lean`) instantiates `PaperScanDeg7Weld.Deg7Inputs` from the individually verified components (12, 13, 14, 16, 17RP1c, 18, 19, 20) and yields `PaperScanDeg7Weld.binaryMonic_deg_seven_unconditional`: for monic P,Q : Polynomial R with nonnegative coefficients, P.natDegree = 7 and P*Q having all coefficients in {0,1}, both P and Q have all coefficients in {0,1}. Lean check: EXIT=0, axioms [propext, Classical.choice, Quot.sound], zero sorry. Built via serial olean compilation (leangate.py --olean). Together with PaperScanBinaryMonic6/8 this covers deg <= 7 unconditionally; the general conjecture remains open.

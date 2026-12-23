@@ -226,3 +226,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.41 增补（2026-12-23）
 - `GbWork/PaperScanBinaryMonic16/17.lean`（EXIT=0，零 sorry）：k=5 形状剩余区间 (0,1/5] 与 [1/4,1/2) 的排除。
+
+
+## v0.1.42 增补（2026-12-23）
+- `GbWork/PaperScanBinaryMonic18.lean`（67 KB，EXIT=0，零 sorry）：k=5 端点 t=1/2,1/5,1/4 点证 + k=2 反转对偶归约。与 14/16/17 合起来覆盖 k=5 全 t∈(0,1)。

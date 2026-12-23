@@ -239,3 +239,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.41 additions (2026-12-23)
 - `GbWork/PaperScanBinaryMonic16.lean` (276 KB, EXIT=0, zero sorry): `PaperScanDeg7I.no_k5_lower` (t in (0, 1/5]); `GbWork/PaperScanBinaryMonic17.lean` (299 KB, EXIT=0, zero sorry): `PaperScanDeg7I.no_k5_upper` (t in [1/4, 1/2)). Together with PaperScanBinaryMonic14 these cover all t in (0,1) for the k=5 shape (endpoints t=1/2,1/5,1/4 and the k=2 dual are not yet formalised).
+
+
+## v0.1.42 additions (2026-12-23)
+- `GbWork/PaperScanBinaryMonic18.lean` (67 KB, 2758 lines, EXIT=0, zero sorry, namespace PaperScanDeg7K): endpoint point-proofs `no_k5_at_half`, `no_k5_at_fifth`, `no_k5_at_quarter`; reversal duality `k2_dual`, `no_k2_of_no_k5` and `no_k2_at_half/fifth/quarter`. With files 14/16/17 this covers all t in (0,1) for the k=5 shape, and via no_k2_of_no_k5 the k=2 shape too (modular pieces).

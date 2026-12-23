@@ -243,3 +243,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.42 additions (2026-12-23)
 - `GbWork/PaperScanBinaryMonic18.lean` (67 KB, 2758 lines, EXIT=0, zero sorry, namespace PaperScanDeg7K): endpoint point-proofs `no_k5_at_half`, `no_k5_at_fifth`, `no_k5_at_quarter`; reversal duality `k2_dual`, `no_k2_of_no_k5` and `no_k2_at_half/fifth/quarter`. With files 14/16/17 this covers all t in (0,1) for the k=5 shape, and via no_k2_of_no_k5 the k=2 shape too (modular pieces).
+
+
+## v0.1.43 additions (2026-12-23)
+- `GbWork/PaperScanBinaryMonic19.lean` (100 KB, 2020 lines, EXIT=0, zero sorry, namespace PaperScanDeg7Class): the end-diagonal classification for degree 7 — `end_diagonal_classification_poly_eight`: AllBin P or one of the 8 explicit patterns 0*0000, 00*000, 000*00, 0000*0, 0*0*00, 00*0*0, 010*00, 00*010.

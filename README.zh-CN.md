@@ -230,3 +230,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.42 增补（2026-12-23）
 - `GbWork/PaperScanBinaryMonic18.lean`（67 KB，EXIT=0，零 sorry）：k=5 端点 t=1/2,1/5,1/4 点证 + k=2 反转对偶归约。与 14/16/17 合起来覆盖 k=5 全 t∈(0,1)。
+
+
+## v0.1.43 增补（2026-12-23）
+- `GbWork/PaperScanBinaryMonic19.lean`（100 KB，EXIT=0，零 sorry）：deg7 端对角线分类引理（AllBin 或 8 形状之一）。

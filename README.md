@@ -235,3 +235,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.40 additions (2026-12-23)
 - `GbWork/PaperScanBinaryMonic14.lean` (2751 lines, 282 KB, EXIT=0, zero sorry, namespace PaperScanDeg7H): partial exclusion of the k=5 deg-7 shape — `no_binary_shape_k5_high` (1/2 < t < 1) and `no_binary_shape_k5_mid` (1/5 < t < 1/4). Remaining t in (0,1/5] ∪ [1/4,1/2].
+
+
+## v0.1.41 additions (2026-12-23)
+- `GbWork/PaperScanBinaryMonic16.lean` (276 KB, EXIT=0, zero sorry): `PaperScanDeg7I.no_k5_lower` (t in (0, 1/5]); `GbWork/PaperScanBinaryMonic17.lean` (299 KB, EXIT=0, zero sorry): `PaperScanDeg7I.no_k5_upper` (t in [1/4, 1/2)). Together with PaperScanBinaryMonic14 these cover all t in (0,1) for the k=5 shape (endpoints t=1/2,1/5,1/4 and the k=2 dual are not yet formalised).

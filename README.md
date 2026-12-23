@@ -255,3 +255,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.45 additions (2026-12-23)
 - **DEGREE-7 UNCONDITIONAL COMPLETED**: `GbWork/PaperScanBinaryMonic21.lean` (with split helper modules `PaperScanBinaryMonic17RP1a/b/c.lean`) instantiates `PaperScanDeg7Weld.Deg7Inputs` from the individually verified components (12, 13, 14, 16, 17RP1c, 18, 19, 20) and yields `PaperScanDeg7Weld.binaryMonic_deg_seven_unconditional`: for monic P,Q : Polynomial R with nonnegative coefficients, P.natDegree = 7 and P*Q having all coefficients in {0,1}, both P and Q have all coefficients in {0,1}. Lean check: EXIT=0, axioms [propext, Classical.choice, Quot.sound], zero sorry. Built via serial olean compilation (leangate.py --olean). Together with PaperScanBinaryMonic6/8 this covers deg <= 7 unconditionally; the general conjecture remains open.
+
+
+## v0.1.46 additions (2026-12-23)
+- `GbWork/Jr12.lean`, `Jr15.lean` (EXIT=0, zero sorry): partial results for the remaining jr tasks — necessary condition `robust_orthogonal_eq_zero` and an explicit non-injectivity example `star_not_injective` for the 6-point star construction. The target theorems are NOT proved.

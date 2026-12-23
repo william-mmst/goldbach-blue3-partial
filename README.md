@@ -247,3 +247,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.43 additions (2026-12-23)
 - `GbWork/PaperScanBinaryMonic19.lean` (100 KB, 2020 lines, EXIT=0, zero sorry, namespace PaperScanDeg7Class): the end-diagonal classification for degree 7 — `end_diagonal_classification_poly_eight`: AllBin P or one of the 8 explicit patterns 0*0000, 00*000, 000*00, 0000*0, 0*0*00, 00*0*0, 010*00, 00*010.
+
+
+## v0.1.44 additions (2026-12-23)
+- `GbWork/PaperScanBinaryMonic20.lean` (21 KB, EXIT=0, zero sorry, namespace PaperScanDeg7Weld): assembly layer for degree 7 — `pos_normalize`, `structure Deg7Inputs` (bundles the exact statements of the classification and all shape exclusions), `normalized_weld` and `binaryMonic_deg_seven (h : Deg7Inputs)`. Physical linking of the verified components (olean import) remains.

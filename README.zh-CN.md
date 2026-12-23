@@ -234,3 +234,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.43 增补（2026-12-23）
 - `GbWork/PaperScanBinaryMonic19.lean`（100 KB，EXIT=0，零 sorry）：deg7 端对角线分类引理（AllBin 或 8 形状之一）。
+
+
+## v0.1.44 增补（2026-12-23）
+- `GbWork/PaperScanBinaryMonic20.lean`（21 KB，EXIT=0，零 sorry）：deg7 拼装层（Deg7Inputs、normalized_weld、binaryMonic_deg_seven (h : Deg7Inputs)）；物理链接（oleans）待做。

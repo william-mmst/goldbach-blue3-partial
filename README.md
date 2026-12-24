@@ -259,3 +259,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.46 additions (2026-12-23)
 - `GbWork/Jr12.lean`, `Jr15.lean` (EXIT=0, zero sorry): partial results for the remaining jr tasks — necessary condition `robust_orthogonal_eq_zero` and an explicit non-injectivity example `star_not_injective` for the 6-point star construction. The target theorems are NOT proved.
+
+
+## v0.1.47 additions (2026-12-24)
+- `GbWork/GaussBealLocal.lean`, `GaussBealSplitFive.lean` (EXIT=0, zero sorry): 2-adic necessary conditions for the gaussian-beal tasks (`two_dvd_of_four_dvd_norm`, `one_add_I_dvd_iff`, `two_pow_nineteen_dvd_of_four_dvd_norm`, ...) and a full proof of the proved template `gauss_beal_split_five`. The 14 open gaussian-beal targets are NOT proved.

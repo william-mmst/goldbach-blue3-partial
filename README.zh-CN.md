@@ -246,3 +246,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.46 增补（2026-12-23）
 - `GbWork/Jr12.lean`、`Jr15.lean`（EXIT=0，零 sorry）：jr12/jr15 的部分结果（必要条件 + 星形反例）；目标定理未证。
+
+
+## v0.1.47 增补（2026-12-24）
+- `GbWork/GaussBealLocal.lean`、`GaussBealSplitFive.lean`（EXIT=0，零 sorry）：gaussian-beal 的 2-adic 必要条件 + split-five 完整证明；14 条 open target 未证。

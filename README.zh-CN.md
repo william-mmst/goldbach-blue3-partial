@@ -250,3 +250,7 @@ MIT（见 `LICENSE`）。
 
 ## v0.1.47 增补（2026-12-24）
 - `GbWork/GaussBealLocal.lean`、`GaussBealSplitFive.lean`（EXIT=0，零 sorry）：gaussian-beal 的 2-adic 必要条件 + split-five 完整证明；14 条 open target 未证。
+
+
+## v0.1.48 增补（2026-12-24）
+- `GbWork/TriKc.lean`（4 KB，EXIT=0，零 sorry）：triangle-log-saving kc 批的 gap 奇偶引理（部分归约）。

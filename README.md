@@ -263,3 +263,7 @@ The platform task `L-goldbach-blue-power3-triple-defect-band` is **proved** on g
 
 ## v0.1.47 additions (2026-12-24)
 - `GbWork/GaussBealLocal.lean`, `GaussBealSplitFive.lean` (EXIT=0, zero sorry): 2-adic necessary conditions for the gaussian-beal tasks (`two_dvd_of_four_dvd_norm`, `one_add_I_dvd_iff`, `two_pow_nineteen_dvd_of_four_dvd_norm`, ...) and a full proof of the proved template `gauss_beal_split_five`. The 14 open gaussian-beal targets are NOT proved.
+
+
+## v0.1.48 additions (2026-12-24)
+- `GbWork/TriKc.lean` (4 KB, EXIT=0, zero sorry): gap-parity lemmas for the triangle-log-saving kc batch — `rowSum_gap_eq_zero`, `gap_singleton_label_eq_zero`, `gap_pair_labels_eq`. Partial reductions only; the open kc01/02/03/05 tasks are NOT proved.

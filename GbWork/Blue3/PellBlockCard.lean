@@ -1,7 +1,6 @@
 import Mathlib
-import GbWork.PellGapBlock
-import GbWork.GapSq
-
+import GbWork.Blue3.PellGapBlock
+import GbWork.Blue3.GapSq
 /-!
 # 同一 `log₂` 块内，`x² − Dy² = N′` 的解数上界
 

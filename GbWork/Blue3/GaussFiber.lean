@@ -1,6 +1,5 @@
 import Mathlib
-import GbWork.GaussConic
-
+import GbWork.Blue3.GaussConic
 /-!
 # 定型圆锥曲线：一个关联类里至多四个解
 

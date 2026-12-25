@@ -1,6 +1,5 @@
 import Mathlib
-import GbWork.PellBlockCard
-
+import GbWork.Blue3.PellBlockCard
 /-!
 # 同块计数中 `X / ⌊√G⌋` 的常数界
 

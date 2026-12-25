@@ -1,6 +1,5 @@
 import Mathlib
-import GbWork.Blue3Step1
-
+import GbWork.Blue3.Blue3Step1
 namespace GbWork
 
 open Polynomial

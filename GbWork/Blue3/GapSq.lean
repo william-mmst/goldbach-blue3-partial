@@ -1,6 +1,5 @@
 import Mathlib
-import GbWork.SparseCount
-
+import GbWork.Blue3.SparseCount
 /-!
 # 平方差距形式的区间计数
 

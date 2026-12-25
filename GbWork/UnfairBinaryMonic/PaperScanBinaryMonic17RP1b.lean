@@ -1,6 +1,6 @@
 import Mathlib
 import Lean
-import GbWork.PaperScanBinaryMonic17RP1a
+import GbWork.UnfairBinaryMonic.PaperScanBinaryMonic17RP1a
 open Lean Elab Tactic Meta
 
 open Polynomial

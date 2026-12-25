@@ -1,7 +1,6 @@
 import Mathlib
-import GbWork.PellBlockCard
-import GbWork.PellLogBound
-
+import GbWork.Blue3.PellBlockCard
+import GbWork.Blue3.PellLogBound
 /-!
 # `4AC < 0` 分支：`x² − Dy² = N′` 的解数 ≤ `(8N′+1)·(log₂B+1)`
 

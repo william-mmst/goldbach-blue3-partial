@@ -1,6 +1,5 @@
 import Mathlib
-import GbWork.PellGap
-
+import GbWork.Blue3.PellGap
 /-!
 # 同一 `log₂` 块内，`x² − Dy² = N′` 的解之间的平方差距下界
 

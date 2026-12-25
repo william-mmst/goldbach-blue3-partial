@@ -1,6 +1,5 @@
 import Mathlib
-import GbWork.SparseCount
-
+import GbWork.Blue3.SparseCount
 /-!
 # 成比例间隔的块计数
 

@@ -1,6 +1,5 @@
 import Mathlib
-import GbWork.GaussConic
-
+import GbWork.Blue3.GaussConic
 /-!
 # Definite conic: a divisor bound for sums of two squares
 

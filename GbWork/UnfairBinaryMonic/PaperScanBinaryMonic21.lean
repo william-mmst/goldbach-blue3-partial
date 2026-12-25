@@ -1,12 +1,11 @@
-import GbWork.PaperScanBinaryMonic12
-import GbWork.PaperScanBinaryMonic13
-import GbWork.PaperScanBinaryMonic14
-import GbWork.PaperScanBinaryMonic16
-import GbWork.PaperScanBinaryMonic17RP1c
-import GbWork.PaperScanBinaryMonic18
-import GbWork.PaperScanBinaryMonic19
-import GbWork.PaperScanBinaryMonic20
-
+import GbWork.UnfairBinaryMonic.PaperScanBinaryMonic12
+import GbWork.UnfairBinaryMonic.PaperScanBinaryMonic13
+import GbWork.UnfairBinaryMonic.PaperScanBinaryMonic14
+import GbWork.UnfairBinaryMonic.PaperScanBinaryMonic16
+import GbWork.UnfairBinaryMonic.PaperScanBinaryMonic17RP1c
+import GbWork.UnfairBinaryMonic.PaperScanBinaryMonic18
+import GbWork.UnfairBinaryMonic.PaperScanBinaryMonic19
+import GbWork.UnfairBinaryMonic.PaperScanBinaryMonic20
 open PaperScanDeg7Weld
 
 /-- All degree-seven component theorems, supplied by the physically imported

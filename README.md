@@ -47,3 +47,7 @@ eight surviving shapes, file 20 is the weld (`Deg7Inputs`), file 21 the final in
 
 ## v0.1.50 additions (2026-12-25)
 - `GbWork/Misc/AtgReductions.lean` (88 lines, EXIT=0, zero sorry, namespace AtgScout): abstract bookkeeping for the three new Goldbach ATG tasks — `flat_tenth_to_weighted_eighth` (target A + verified restoration error => target B) and `local_budget_to_weighted_eighth` (target C => target B). The analytic targets themselves are NOT proved.
+
+
+## v0.1.51 additions (2026-12-25)
+- `GbWork/Misc/AtgBReductions.lean` (EXIT=0, zero sorry, namespace AtgB): reductions for the weighted-eighth ATG target B — `q28_to_weighted_eighth`, `weighted_eighth_of_major_upper`, `eventual_goldbach_of_weighted_eighth` (target B + verified AtgWheelTail/AtgMixedAbel/AtgResidualMajor/AtgWheelPrefixes => binary Goldbach), `card_bad_le_of_variance`. The analytic target B itself is NOT proved.

@@ -48,3 +48,7 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 
 ## v0.1.52 增补（2026-12-26）
 - `GbWork/Collatz/ArcEndpoint.lean`、`EscapeParityCode.lean`：平台题 `L-collatz-arc-endpoint`、`L-collatz-escape-parity-code` 的证明（已被平台 Leck 核验接受）。
+
+
+## v0.1.53 增补（2026-12-26）
+- `GbWork/Collatz/ArcPeriodCeiling.lean`、`ArcSquareExcess.lean`、`ReturnLimited.lean`、`ReturnTrivial.lean`：又 4 条被平台 Leck 接受的 collatz 证明（累计 6 条）。

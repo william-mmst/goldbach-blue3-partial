@@ -55,3 +55,7 @@ eight surviving shapes, file 20 is the weld (`Deg7Inputs`), file 21 the final in
 
 ## v0.1.52 additions (2026-12-26)
 - `GbWork/Collatz/ArcEndpoint.lean`, `GbWork/Collatz/EscapeParityCode.lean` (verified and ACCEPTED on the Goldbach platform, submissions sub_2be90c608998247e440ffbe9617920ad and sub_fd40a8b893c62020eb383cef16f218a6; axioms [Classical.choice, Quot.sound, propext]): proofs of the platform tasks `L-collatz-arc-endpoint` and `L-collatz-escape-parity-code` (Collatz shortcut-map arc identities).
+
+
+## v0.1.53 additions (2026-12-26)
+- `GbWork/Collatz/ArcPeriodCeiling.lean`, `ArcSquareExcess.lean`, `ReturnLimited.lean`, `ReturnTrivial.lean`: further collatz-platform proofs ACCEPTED by Leck (tasks `L-collatz-arc-period-ceiling`, `L-collatz-arc-square-excess`, `L-collatz-return-limited`, `L-collatz-return-trivial`). Six collatz tasks accepted in total.

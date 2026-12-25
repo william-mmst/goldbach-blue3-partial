@@ -43,3 +43,7 @@ Notes on the UnfairBinaryMonic chain: the degree-7 components (files 12,13,14,16
 18,19,20) were compiled to `.olean` serially and then linked by `PaperScanBinaryMonic21.lean`;
 `PaperScanBinaryMonic19.lean` is the end-diagonal classification, files 13–18 exclude the
 eight surviving shapes, file 20 is the weld (`Deg7Inputs`), file 21 the final instance.
+
+
+## v0.1.50 additions (2026-12-25)
+- `GbWork/Misc/AtgReductions.lean` (88 lines, EXIT=0, zero sorry, namespace AtgScout): abstract bookkeeping for the three new Goldbach ATG tasks — `flat_tenth_to_weighted_eighth` (target A + verified restoration error => target B) and `local_budget_to_weighted_eighth` (target C => target B). The analytic targets themselves are NOT proved.

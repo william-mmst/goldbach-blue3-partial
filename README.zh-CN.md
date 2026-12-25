@@ -36,3 +36,7 @@ Toolchain：`leanprover/lean4:v4.36.0`；Mathlib rev `fc4f59e577feb1a4956671bc04
 
 UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1a/b/c、18、19、20）串行编译为 `.olean`
 后由 `PaperScanBinaryMonic21.lean` 链接；19 是端对角线分类，13–18 排除 8 个幸存形状，20 是拼装层（`Deg7Inputs`），21 是最终实例化。
+
+
+## v0.1.50 增补（2026-12-25）
+- `GbWork/Misc/AtgReductions.lean`（88 行，EXIT=0，零 sorry）：ATG 三题之间的抽象归约（A⇒B、C⇒B）；分析目标本身未证。

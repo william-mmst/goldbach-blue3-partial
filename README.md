@@ -51,3 +51,7 @@ eight surviving shapes, file 20 is the weld (`Deg7Inputs`), file 21 the final in
 
 ## v0.1.51 additions (2026-12-25)
 - `GbWork/Misc/AtgBReductions.lean` (EXIT=0, zero sorry, namespace AtgB): reductions for the weighted-eighth ATG target B — `q28_to_weighted_eighth`, `weighted_eighth_of_major_upper`, `eventual_goldbach_of_weighted_eighth` (target B + verified AtgWheelTail/AtgMixedAbel/AtgResidualMajor/AtgWheelPrefixes => binary Goldbach), `card_bad_le_of_variance`. The analytic target B itself is NOT proved.
+
+
+## v0.1.52 additions (2026-12-26)
+- `GbWork/Collatz/ArcEndpoint.lean`, `GbWork/Collatz/EscapeParityCode.lean` (verified and ACCEPTED on the Goldbach platform, submissions sub_2be90c608998247e440ffbe9617920ad and sub_fd40a8b893c62020eb383cef16f218a6; axioms [Classical.choice, Quot.sound, propext]): proofs of the platform tasks `L-collatz-arc-endpoint` and `L-collatz-escape-parity-code` (Collatz shortcut-map arc identities).

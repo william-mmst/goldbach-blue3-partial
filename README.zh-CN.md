@@ -44,3 +44,7 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 
 ## v0.1.51 增补（2026-12-25）
 - `GbWork/Misc/AtgBReductions.lean`（EXIT=0，零 sorry）：ATG B 线（weighted-eighth）的抽象归约（Q28⇒B、主弧上界⇒B、B+已有分项⇒最终二元 Goldbach、方差只排除 o(n) 个例外）。目标本身未证。
+
+
+## v0.1.52 增补（2026-12-26）
+- `GbWork/Collatz/ArcEndpoint.lean`、`EscapeParityCode.lean`：平台题 `L-collatz-arc-endpoint`、`L-collatz-escape-parity-code` 的证明（已被平台 Leck 核验接受）。

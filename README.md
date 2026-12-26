@@ -81,3 +81,7 @@ The following six proofs were submitted to the Goldbach platform and passed Leck
 ## v0.1.54 additions (2026-12-26)
 - GbWork/Misc/RoughShiftObstruction.lean (EXIT=0, zero sorry): the Goldbach-platform task L-goldbach-rough-shift-search together with the verified RoughSiftedPrimeReflectionWithUniformSubtraction implies G(N) > Y(N)/50 for all large even N (	arget_implies_lower_goldbach, 	arget_implies_goldbach) — i.e. the task is at least as strong as strong Goldbach.
 - GbWork/Misc/SunHessianPart1.lean (EXIT=0, zero sorry): part (1) of L-sun-twenty-four-hessian-inflection-and-common-content — the dual Hessian quartic h1^4 - 2244674 h1^2 h2^2 + 577 h2^4 and its image (12 h1 - h2, h2) do not vanish at nonzero integer pairs (hessian_part1).
+
+
+## v0.1.55 additions (2026-12-26)
+- GbWork/Misc/AntimagicBiregularReduction.lean (83 lines, EXIT=0, zero sorry): partial reduction for the antimagic-graphs tasks — strong_imp_antimagic, strongly_of_regular (given the regular-graph theorem hreg), main_of_lt (the biregular bipartite theorem reduces to the s < t case hlt). The two platform tasks were proved by others meanwhile; this is only the reduction layer.

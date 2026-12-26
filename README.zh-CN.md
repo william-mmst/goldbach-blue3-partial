@@ -74,3 +74,7 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 ## v0.1.54 增补（2026-12-26）
 - GbWork/Misc/RoughShiftObstruction.lean（EXIT=0，零 sorry）：Goldbach 平台题 L-goldbach-rough-shift-search 与已验证的 RoughSiftedPrimeReflectionWithUniformSubtraction 合起来推出「所有充分大偶数 G(N) > Y(N)/50」（	arget_implies_lower_goldbach、	arget_implies_goldbach）——该题至少与强哥德巴赫同强。
 - GbWork/Misc/SunHessianPart1.lean（EXIT=0，零 sorry）：L-sun-twenty-four-hessian-inflection-and-common-content 的第 ① 项——对偶海森四次式 h1^4 - 2244674 h1^2 h2^2 + 577 h2^4 及其像 (12 h1 - h2, h2) 在非零整数对处不为零（hessian_part1）。
+
+
+## v0.1.55 增补（2026-12-26）
+- GbWork/Misc/AntimagicBiregularReduction.lean（83 行，EXIT=0，零 sorry）：反魔幻图两题的归约层——strong_imp_antimagic、strongly_of_regular（以正则图定理 hreg 为假设）、main_of_lt（双正则二部图定理归约到 s < t 情形 hlt）。平台两题已被他人 proved，这里只是归约部分。

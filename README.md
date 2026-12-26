@@ -74,6 +74,7 @@ The following six proofs were submitted to the Goldbach platform and passed Leck
 | L-collatz-arc-square-excess | 19 | sub_0a73d9bbfe75773e38b5c2dcfdecc45f | GbWork/Collatz/ArcSquareExcess.lean |
 | L-collatz-return-limited | 19 | sub_a4738c8054ff2871df68b71dc276ccd7 | GbWork/Collatz/ReturnLimited.lean |
 | L-collatz-return-trivial | 23 | sub_40328fe12dfe2745406243d939e14658 | GbWork/Collatz/ReturnTrivial.lean |
+| L-collatz-census-prefix-index | 45 | (accepted 2026-12-26) | GbWork/Collatz/CensusPrefixIndex.lean |
 | L-collatz-census-sparse-cutoff | 39 | sub_20f7f2570bf7a5978d3439099bb6fed9 | GbWork/Collatz/CensusSparseCutoff.lean |
 
 117 points in total. All use only import Mathlib and keep the platform theorem names (Conjectures.Collatz.*).
@@ -94,3 +95,7 @@ The following six proofs were submitted to the Goldbach platform and passed Leck
 
 ## v0.1.57 additions (2026-12-26)
 - GbWork/Collatz/CensusSparseCutoff.lean: seventh Leck-accepted Collatz platform proof — task L-collatz-census-sparse-cutoff (39 points, control submission sub_20f7f2570bf7a5978d3439099bb6fed9). Seven Collatz tasks accepted in total (156 points).
+
+
+## v0.1.58 additions (2026-12-26)
+- GbWork/Collatz/CensusPrefixIndex.lean: eighth Leck-accepted Collatz platform proof — task L-collatz-census-prefix-index (45 points). Eight Collatz tasks accepted in total (201 points).

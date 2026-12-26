@@ -67,6 +67,7 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 | L-collatz-arc-square-excess | 19 | sub_0a73d9bbfe75773e38b5c2dcfdecc45f | GbWork/Collatz/ArcSquareExcess.lean |
 | L-collatz-return-limited | 19 | sub_a4738c8054ff2871df68b71dc276ccd7 | GbWork/Collatz/ReturnLimited.lean |
 | L-collatz-return-trivial | 23 | sub_40328fe12dfe2745406243d939e14658 | GbWork/Collatz/ReturnTrivial.lean |
+| L-collatz-census-prefix-index | 45 | (accepted 2026-12-26) | GbWork/Collatz/CensusPrefixIndex.lean |
 | L-collatz-census-sparse-cutoff | 39 | sub_20f7f2570bf7a5978d3439099bb6fed9 | GbWork/Collatz/CensusSparseCutoff.lean |
 
 合计 117 分。证明使用快捷映射 T(x)=x/2（偶）、(3x+1)/2（奇），全部只 import Mathlib，定理名沿用平台模板（Conjectures.Collatz.*）。
@@ -87,3 +88,7 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 
 ## v0.1.57 增补（2026-12-26）
 - GbWork/Collatz/CensusSparseCutoff.lean：第 7 份被平台 Leck 接受的 Collatz 证明——题 L-collatz-census-sparse-cutoff（39 分，control submission sub_20f7f2570bf7a5978d3439099bb6fed9）。Collatz 累计 7 题 accepted（156 分）。
+
+
+## v0.1.58 增补（2026-12-26）
+- GbWork/Collatz/CensusPrefixIndex.lean：第 8 份被平台 Leck 接受的 Collatz 证明——题 L-collatz-census-prefix-index（45 分）。Collatz 累计 8 题 accepted（201 分）。

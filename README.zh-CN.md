@@ -67,6 +67,7 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 | L-collatz-arc-square-excess | 19 | sub_0a73d9bbfe75773e38b5c2dcfdecc45f | GbWork/Collatz/ArcSquareExcess.lean |
 | L-collatz-return-limited | 19 | sub_a4738c8054ff2871df68b71dc276ccd7 | GbWork/Collatz/ReturnLimited.lean |
 | L-collatz-return-trivial | 23 | sub_40328fe12dfe2745406243d939e14658 | GbWork/Collatz/ReturnTrivial.lean |
+| L-collatz-census-sparse-cutoff | 39 | sub_20f7f2570bf7a5978d3439099bb6fed9 | GbWork/Collatz/CensusSparseCutoff.lean |
 
 合计 117 分。证明使用快捷映射 T(x)=x/2（偶）、(3x+1)/2（奇），全部只 import Mathlib，定理名沿用平台模板（Conjectures.Collatz.*）。
 
@@ -82,3 +83,7 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 
 ## v0.1.56 增补（2026-12-26）
 - GbWork/Misc/SunHessian2.lean（833 行，EXIT=0，零 sorry，namespace SunH2）：L-sun-twenty-four-hessian-inflection-and-common-content 的第 ② 项——Coprime (r*m) (6*577*N) 时的精确公因子提升 Psi (r*m) N (m h) = m * Psi r N h * beta N r m（sun_hessian_part2），经纤维计数 + CRT + 单步 Hensel 提升证明。第 ③④ 项仍 open。
+
+
+## v0.1.57 增补（2026-12-26）
+- GbWork/Collatz/CensusSparseCutoff.lean：第 7 份被平台 Leck 接受的 Collatz 证明——题 L-collatz-census-sparse-cutoff（39 分，control submission sub_20f7f2570bf7a5978d3439099bb6fed9）。Collatz 累计 7 题 accepted（156 分）。

@@ -85,3 +85,7 @@ The following six proofs were submitted to the Goldbach platform and passed Leck
 
 ## v0.1.55 additions (2026-12-26)
 - GbWork/Misc/AntimagicBiregularReduction.lean (83 lines, EXIT=0, zero sorry): partial reduction for the antimagic-graphs tasks — strong_imp_antimagic, strongly_of_regular (given the regular-graph theorem hreg), main_of_lt (the biregular bipartite theorem reduces to the s < t case hlt). The two platform tasks were proved by others meanwhile; this is only the reduction layer.
+
+
+## v0.1.56 additions (2026-12-26)
+- GbWork/Misc/SunHessian2.lean (833 lines, EXIT=0, zero sorry, namespace SunH2): part (2) of L-sun-twenty-four-hessian-inflection-and-common-content — the exact common-factor lifting Psi (r*m) N (m h) = m * Psi r N h * beta N r m for Coprime (r*m) (6*577*N) (sun_hessian_part2), proved via fiber counting, CRT and a single-step Hensel lift. Parts (3)(4) of the task remain open.

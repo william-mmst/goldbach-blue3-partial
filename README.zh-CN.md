@@ -78,3 +78,7 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 
 ## v0.1.55 增补（2026-12-26）
 - GbWork/Misc/AntimagicBiregularReduction.lean（83 行，EXIT=0，零 sorry）：反魔幻图两题的归约层——strong_imp_antimagic、strongly_of_regular（以正则图定理 hreg 为假设）、main_of_lt（双正则二部图定理归约到 s < t 情形 hlt）。平台两题已被他人 proved，这里只是归约部分。
+
+
+## v0.1.56 增补（2026-12-26）
+- GbWork/Misc/SunHessian2.lean（833 行，EXIT=0，零 sorry，namespace SunH2）：L-sun-twenty-four-hessian-inflection-and-common-content 的第 ② 项——Coprime (r*m) (6*577*N) 时的精确公因子提升 Psi (r*m) N (m h) = m * Psi r N h * beta N r m（sun_hessian_part2），经纤维计数 + CRT + 单步 Hensel 提升证明。第 ③④ 项仍 open。

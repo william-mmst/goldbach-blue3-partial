@@ -92,3 +92,8 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 
 ## v0.1.58 增补（2026-12-26）
 - GbWork/Collatz/CensusPrefixIndex.lean：第 8 份被平台 Leck 接受的 Collatz 证明——题 L-collatz-census-prefix-index（45 分）。Collatz 累计 8 题 accepted（201 分）。
+
+
+## v0.1.59 增补（2026-12-26）
+- GbWork/Misc/GoldbachNewFocusBridge.lean（EXIT=0，零 sorry）：平台题 L-goldbach-focus-three-band-saving 蕴含最终中央三分之一素数对，从而蕴含最终二元 Goldbach（ocusThreeBandSaving_implies_eventual_goldbach）。
+- GbWork/Misc/GoldbachNewMsxxChain.lean（831 行，EXIT=0，零 sorry）：题 L-goldbach-msxx-tent-fourth-moment 蕴含最终中央三分之一素数对、从而蕴含最终二元 Goldbach（msxxTentFourthMoment_implies_eventual_goldbach），内联了已验证的 MsxxTentBlockMass / MsxxTentCentralPairs 链。

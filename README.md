@@ -99,3 +99,8 @@ The following six proofs were submitted to the Goldbach platform and passed Leck
 
 ## v0.1.58 additions (2026-12-26)
 - GbWork/Collatz/CensusPrefixIndex.lean: eighth Leck-accepted Collatz platform proof — task L-collatz-census-prefix-index (45 points). Eight Collatz tasks accepted in total (201 points).
+
+
+## v0.1.59 additions (2026-12-26)
+- GbWork/Misc/GoldbachNewFocusBridge.lean (EXIT=0, zero sorry): the Goldbach-platform task L-goldbach-focus-three-band-saving implies the eventual central-third prime pair statement and hence eventual binary Goldbach (ocusThreeBandSaving_implies_eventual_goldbach).
+- GbWork/Misc/GoldbachNewMsxxChain.lean (831 lines, EXIT=0, zero sorry): the task L-goldbach-msxx-tent-fourth-moment implies the eventual central-third prime pair statement and hence eventual binary Goldbach (msxxTentFourthMoment_implies_eventual_goldbach), inlining the verified MsxxTentBlockMass / MsxxTentCentralPairs chain.

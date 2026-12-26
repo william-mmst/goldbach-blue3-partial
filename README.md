@@ -104,3 +104,8 @@ The following six proofs were submitted to the Goldbach platform and passed Leck
 ## v0.1.59 additions (2026-12-26)
 - GbWork/Misc/GoldbachNewFocusBridge.lean (EXIT=0, zero sorry): the Goldbach-platform task L-goldbach-focus-three-band-saving implies the eventual central-third prime pair statement and hence eventual binary Goldbach (ocusThreeBandSaving_implies_eventual_goldbach).
 - GbWork/Misc/GoldbachNewMsxxChain.lean (831 lines, EXIT=0, zero sorry): the task L-goldbach-msxx-tent-fourth-moment implies the eventual central-third prime pair statement and hence eventual binary Goldbach (msxxTentFourthMoment_implies_eventual_goldbach), inlining the verified MsxxTentBlockMass / MsxxTentCentralPairs chain.
+
+
+## v0.1.60 additions (2026-12-26)
+- GbWork/Misc/TriDy17.lean (3.4 KB, EXIT=0, zero sorry): auxiliary lemmas col_zero and 
+ow_centered_bound from the analysis of the triangle-log-saving dy batch (dy01–dy21 are deep analytic statements, not finite combinatorics; no target proved).

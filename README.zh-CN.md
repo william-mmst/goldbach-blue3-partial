@@ -97,3 +97,8 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 ## v0.1.59 增补（2026-12-26）
 - GbWork/Misc/GoldbachNewFocusBridge.lean（EXIT=0，零 sorry）：平台题 L-goldbach-focus-three-band-saving 蕴含最终中央三分之一素数对，从而蕴含最终二元 Goldbach（ocusThreeBandSaving_implies_eventual_goldbach）。
 - GbWork/Misc/GoldbachNewMsxxChain.lean（831 行，EXIT=0，零 sorry）：题 L-goldbach-msxx-tent-fourth-moment 蕴含最终中央三分之一素数对、从而蕴含最终二元 Goldbach（msxxTentFourthMoment_implies_eventual_goldbach），内联了已验证的 MsxxTentBlockMass / MsxxTentCentralPairs 链。
+
+
+## v0.1.60 增补（2026-12-26）
+- GbWork/Misc/TriDy17.lean（3.4 KB，EXIT=0，零 sorry）：triangle-log-saving dy 批分析中的辅助引理 col_zero、
+ow_centered_bound（dy01–dy21 属深度解析题，非有限组合；未证出目标）。

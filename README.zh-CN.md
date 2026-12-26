@@ -69,3 +69,8 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 | L-collatz-return-trivial | 23 | sub_40328fe12dfe2745406243d939e14658 | GbWork/Collatz/ReturnTrivial.lean |
 
 合计 117 分。证明使用快捷映射 T(x)=x/2（偶）、(3x+1)/2（奇），全部只 import Mathlib，定理名沿用平台模板（Conjectures.Collatz.*）。
+
+
+## v0.1.54 增补（2026-12-26）
+- GbWork/Misc/RoughShiftObstruction.lean（EXIT=0，零 sorry）：Goldbach 平台题 L-goldbach-rough-shift-search 与已验证的 RoughSiftedPrimeReflectionWithUniformSubtraction 合起来推出「所有充分大偶数 G(N) > Y(N)/50」（	arget_implies_lower_goldbach、	arget_implies_goldbach）——该题至少与强哥德巴赫同强。
+- GbWork/Misc/SunHessianPart1.lean（EXIT=0，零 sorry）：L-sun-twenty-four-hessian-inflection-and-common-content 的第 ① 项——对偶海森四次式 h1^4 - 2244674 h1^2 h2^2 + 577 h2^4 及其像 (12 h1 - h2, h2) 在非零整数对处不为零（hessian_part1）。

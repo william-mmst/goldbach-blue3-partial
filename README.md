@@ -76,3 +76,8 @@ The following six proofs were submitted to the Goldbach platform and passed Leck
 | L-collatz-return-trivial | 23 | sub_40328fe12dfe2745406243d939e14658 | GbWork/Collatz/ReturnTrivial.lean |
 
 117 points in total. All use only import Mathlib and keep the platform theorem names (Conjectures.Collatz.*).
+
+
+## v0.1.54 additions (2026-12-26)
+- GbWork/Misc/RoughShiftObstruction.lean (EXIT=0, zero sorry): the Goldbach-platform task L-goldbach-rough-shift-search together with the verified RoughSiftedPrimeReflectionWithUniformSubtraction implies G(N) > Y(N)/50 for all large even N (	arget_implies_lower_goldbach, 	arget_implies_goldbach) — i.e. the task is at least as strong as strong Goldbach.
+- GbWork/Misc/SunHessianPart1.lean (EXIT=0, zero sorry): part (1) of L-sun-twenty-four-hessian-inflection-and-common-content — the dual Hessian quartic h1^4 - 2244674 h1^2 h2^2 + 577 h2^4 and its image (12 h1 - h2, h2) do not vanish at nonzero integer pairs (hessian_part1).

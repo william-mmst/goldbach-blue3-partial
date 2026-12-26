@@ -18,6 +18,7 @@ result is checked with zero `sorry` and only the standard axioms
 | **Young diagram CDS colouring** | `GbWork/YoungDiagram/` | `YoungColor.corner_bound`, `YoungRefCorner.YoungRef.tight_corner_forces` | main conjecture open |
 | **triangle-log-saving** (phase retrieval / Legendre masks) | `GbWork/TriangleLogSaving/` | `TriangleJ05` recovery criterion, `Jx06`, `Jx08`, `Fb01/02/04/10/13`, `TriSmall*`, `TriRemMx8`, `TriKc`, `JrAttempt`, `Jr12`, `Jr15` | partial lemmas only |
 | **Twin primes over finite fields** | `GbWork/TwinPrimes/` | `TwinOddmark.lean`, `Oddtwin.lean` (boundary cases k=0, deg H=0) | partial |
+| **Collatz shortcut map (Goldbach platform, accepted proofs)** | GbWork/Collatz/ | six Leck-accepted proofs of platform tasks: ArcEndpoint (L-collatz-arc-endpoint), EscapeParityCode (L-collatz-escape-parity-code), ArcPeriodCeiling, ArcSquareExcess, ReturnLimited, ReturnTrivial | verified & accepted (2026-12-26) |
 | **New desks** | `GbWork/NewDesks/` | `NewDeskCayleyWitness.f33_k5_hamilton_decomposition`, `NewDeskCores` | witnesses / audit definitions |
 | **Miscellaneous** | `GbWork/Misc/` | `Stong.lean` (infrastructure), `GaussBealLocal.lean`, `GaussBealSplitFive.lean` (`gauss_beal_split_five`), `Erdos287.lean` | partial |
 | **Blue3** (original project; later solved by others) | `GbWork/Blue3/` (+ `optional/`) | reduction machinery, conic/Gaussian/Pell branches | partial; archived |
@@ -59,3 +60,19 @@ eight surviving shapes, file 20 is the weld (`Deg7Inputs`), file 21 the final in
 
 ## v0.1.53 additions (2026-12-26)
 - `GbWork/Collatz/ArcPeriodCeiling.lean`, `ArcSquareExcess.lean`, `ReturnLimited.lean`, `ReturnTrivial.lean`: further collatz-platform proofs ACCEPTED by Leck (tasks `L-collatz-arc-period-ceiling`, `L-collatz-arc-square-excess`, `L-collatz-return-limited`, `L-collatz-return-trivial`). Six collatz tasks accepted in total.
+
+
+## Collatz shortcut map: six platform tasks accepted (2026-12-26)
+
+The following six proofs were submitted to the Goldbach platform and passed Leck kernel replay (axioms [Classical.choice, Quot.sound, propext]); the tasks are now proved:
+
+| Platform task | points | submission (control plane) | repository file |
+|---|---:|---|---|
+| L-collatz-arc-endpoint | 16 | sub_2be90c608998247e440ffbe9617920ad | GbWork/Collatz/ArcEndpoint.lean |
+| L-collatz-escape-parity-code | 21 | sub_fd40a8b893c62020eb383cef16f218a6 | GbWork/Collatz/EscapeParityCode.lean |
+| L-collatz-arc-period-ceiling | 19 | sub_845163a77d8e11bfc6125c844fd99b89 | GbWork/Collatz/ArcPeriodCeiling.lean |
+| L-collatz-arc-square-excess | 19 | sub_0a73d9bbfe75773e38b5c2dcfdecc45f | GbWork/Collatz/ArcSquareExcess.lean |
+| L-collatz-return-limited | 19 | sub_a4738c8054ff2871df68b71dc276ccd7 | GbWork/Collatz/ReturnLimited.lean |
+| L-collatz-return-trivial | 23 | sub_40328fe12dfe2745406243d939e14658 | GbWork/Collatz/ReturnTrivial.lean |
+
+117 points in total. All use only import Mathlib and keep the platform theorem names (Conjectures.Collatz.*).

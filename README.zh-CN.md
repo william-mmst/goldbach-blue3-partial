@@ -16,6 +16,7 @@
 | **Young 图 CDS 着色** | `GbWork/YoungDiagram/` | `YoungColor.corner_bound`、`YoungRefCorner.YoungRef.tight_corner_forces` | 主猜想 open |
 | **triangle-log-saving**（相位恢复 / Legendre 掩码） | `GbWork/TriangleLogSaving/` | `TriangleJ05` 恢复判据，`Jx06`、`Jx08`、`Fb01/02/04/10/13`、`TriSmall*`、`TriRemMx8`、`TriKc`、`JrAttempt`、`Jr12`、`Jr15` | 仅部分引理 |
 | **有限域上的 twin primes** | `GbWork/TwinPrimes/` | `TwinOddmark.lean`、`Oddtwin.lean`（k=0、deg H=0 边界） | 部分 |
+| **Collatz 快捷映射（Goldbach 平台已接受证明）** | GbWork/Collatz/ | 6 份被平台 Leck 核验接受的证明：ArcEndpoint（L-collatz-arc-endpoint）、EscapeParityCode（L-collatz-escape-parity-code）、ArcPeriodCeiling、ArcSquareExcess、ReturnLimited、ReturnTrivial | 已验证并被平台接受（2026-12-26） |
 | **新 desk** | `GbWork/NewDesks/` | `NewDeskCayleyWitness.f33_k5_hamilton_decomposition`、`NewDeskCores` | 见证 / 审计定义 |
 | **杂项** | `GbWork/Misc/` | `Stong.lean`、`GaussBealLocal.lean`、`GaussBealSplitFive.lean`、`Erdos287.lean` | 部分 |
 | **Blue3**（最初项目，后被他人证明） | `GbWork/Blue3/`（+ `optional/`） | 归约机制、圆锥曲线/Gauss/Pell 分支 | 部分；存档 |
@@ -52,3 +53,19 @@ UnfairBinaryMonic 链说明：deg=7 的组件（文件 12、13、14、16、17RP1
 
 ## v0.1.53 增补（2026-12-26）
 - `GbWork/Collatz/ArcPeriodCeiling.lean`、`ArcSquareExcess.lean`、`ReturnLimited.lean`、`ReturnTrivial.lean`：又 4 条被平台 Leck 接受的 collatz 证明（累计 6 条）。
+
+
+## Collatz 快捷映射：6 道平台题已接受（2026-12-26）
+
+以下 6 份证明均由本仓库提交到 Goldbach 平台并通过 Leck 内核重放（公理仅 [Classical.choice, Quot.sound, propext]），任务状态已变为 proved：
+
+| 平台题号 | 分值 | 提交编号（control plane） | 仓库文件 |
+|---|---:|---|---|
+| L-collatz-arc-endpoint | 16 | sub_2be90c608998247e440ffbe9617920ad | GbWork/Collatz/ArcEndpoint.lean |
+| L-collatz-escape-parity-code | 21 | sub_fd40a8b893c62020eb383cef16f218a6 | GbWork/Collatz/EscapeParityCode.lean |
+| L-collatz-arc-period-ceiling | 19 | sub_845163a77d8e11bfc6125c844fd99b89 | GbWork/Collatz/ArcPeriodCeiling.lean |
+| L-collatz-arc-square-excess | 19 | sub_0a73d9bbfe75773e38b5c2dcfdecc45f | GbWork/Collatz/ArcSquareExcess.lean |
+| L-collatz-return-limited | 19 | sub_a4738c8054ff2871df68b71dc276ccd7 | GbWork/Collatz/ReturnLimited.lean |
+| L-collatz-return-trivial | 23 | sub_40328fe12dfe2745406243d939e14658 | GbWork/Collatz/ReturnTrivial.lean |
+
+合计 117 分。证明使用快捷映射 T(x)=x/2（偶）、(3x+1)/2（奇），全部只 import Mathlib，定理名沿用平台模板（Conjectures.Collatz.*）。
